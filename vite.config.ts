@@ -8,5 +8,27 @@ export default defineConfig({
   server: {
     port: 3000,
   },
-  plugins: [tsConfigPaths(), tanstackStart(), cloudflare(), viteReact()],
+  optimizeDeps: {
+    exclude: ["fsevents"],
+  },
+  environments: {
+    ssr: {
+      build: {
+        rollupOptions: {
+          preserveEntrySignatures: "strict",
+        },
+      },
+    },
+  },
+  plugins: [
+    cloudflare({
+      viteEnvironment: { name: "ssr" },
+      experimental: {
+        remoteBindings: true,
+      },
+    }),
+    tsConfigPaths(),
+    tanstackStart(),
+    viteReact(),
+  ],
 });

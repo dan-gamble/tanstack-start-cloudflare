@@ -1,18 +1,16 @@
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "tanstack-start-shopify",
-	"compatibility_date": "2025-09-02",
-	"compatibility_flags": [
-		"nodejs_compat"
-	],
-	"main": "@tanstack/react-start/server-entry",
-	"observability": {
-		"enabled": true
-	},
-	"kv_namespaces": [
-		{
-			"binding": "KV",
-			"id": "e2d97ac9d32148d5b23e40e15afc476f"
-		}
-	]
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tanstack-start-shopify",
+  "compatibility_date": "2025-09-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "src/server.ts",
+  "observability": {
+    "enabled": true
+  },
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "e2d97ac9d32148d5b23e40e15afc476f"
+    }
+  ]
 }
