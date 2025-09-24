@@ -4,7 +4,9 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "vite dev",
+    "app:dev": "vite dev",
+    "app:build": "vite build && tsc --noEmit",
+    "dev": "shopify app dev --use-localhost",
     "build": "vite build",
     "cf-typegen": "wrangler types"
   },

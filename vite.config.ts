@@ -18,7 +18,8 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
-      port: 3000,
+      allowedHosts: true,
+      port: 8080,
     },
     plugins: [
       devtools(),

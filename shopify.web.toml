@@ -1,0 +1,7 @@
+roles = ["frontend", "backend"]
+webhooks_path = "/webhooks"
+port = 8080
+
+[commands]
+dev = "bun app:dev"
+build = "bun app:build"
