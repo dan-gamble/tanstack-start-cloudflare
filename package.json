@@ -12,6 +12,7 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.13.4",
+    "@shopify/app-bridge-ui-types": "^0.3.2",
     "@tanstack/devtools-vite": "^0.3.3",
     "@types/bun": "latest",
     "@types/react": "^19.1.13",

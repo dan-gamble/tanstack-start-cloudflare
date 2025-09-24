@@ -25,6 +25,16 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       {
         title: "TanStack Start Starter",
       },
+      {
+        rel: "preconnect",
+        href: "https://cdn.shopify.com",
+      },
+    ],
+    styles: [
+      {
+        rel: "stylesheet",
+        href: "https://cdn.shopify.com/static/fonts/inter/v4/styles.css",
+      },
     ],
   }),
   component: RootComponent,

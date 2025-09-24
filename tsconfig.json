@@ -2,7 +2,11 @@
   "compilerOptions": {
     // Environment setup & latest features
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
-    "types": ["./worker-configuration.d.ts"],
+    "types": [
+      "./worker-configuration.d.ts",
+      "vite/client",
+      "@shopify/app-bridge-ui-types"
+    ],
     "target": "ES2022",
     "module": "ESNext",
     "moduleDetection": "force",

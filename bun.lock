@@ -24,6 +24,7 @@
       },
       "devDependencies": {
         "@cloudflare/vite-plugin": "^1.13.4",
+        "@shopify/app-bridge-ui-types": "^0.3.2",
         "@tanstack/devtools-vite": "^0.3.3",
         "@types/bun": "latest",
         "@types/react": "^19.1.13",
@@ -284,6 +285,8 @@
     "@rollup/rollup-win32-x64-gnu": ["@rollup/rollup-win32-x64-gnu@4.52.2", "", { "os": "win32", "cpu": "x64" }, "sha512-ApXFKluSB6kDQkAqZOKXBjiaqdF1BlKi+/eqnYe9Ee7U2K3pUDKsIyr8EYm/QDHTJIM+4X+lI0gJc3TTRhd+dA=="],
 
     "@rollup/rollup-win32-x64-msvc": ["@rollup/rollup-win32-x64-msvc@4.52.2", "", { "os": "win32", "cpu": "x64" }, "sha512-ARz+Bs8kY6FtitYM96PqPEVvPXqEZmPZsSkXvyX19YzDqkCaIlhCieLLMI5hxO9SRZ2XtCtm8wxhy0iJ2jxNfw=="],
+
+    "@shopify/app-bridge-ui-types": ["@shopify/app-bridge-ui-types@0.3.2", "", {}, "sha512-/3AsQOk4Q0k5xu5qp1lDN+wUTZFv/Z/viLwrKDzto/t0Bx0oNdbsCrDnTw0kCTnXAqwUK+K5R+85SE+AEOuvpw=="],
 
     "@sindresorhus/is": ["@sindresorhus/is@7.1.0", "", {}, "sha512-7F/yz2IphV39hiS2zB4QYVkivrptHHh0K8qJJd9HhuWSdvf8AN7NpebW3CcDZDBQsUPMoDKWsY2WWgW7bqOcfA=="],
 
