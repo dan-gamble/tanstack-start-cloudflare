@@ -3,32 +3,29 @@ import tsConfigPaths from "vite-tsconfig-paths";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { cloudflare } from "@cloudflare/vite-plugin";
+import { devtools } from "@tanstack/devtools-vite";
 
-export default defineConfig({
-  server: {
-    port: 3000,
-  },
-  optimizeDeps: {
-    exclude: ["fsevents"],
-  },
-  environments: {
-    ssr: {
-      build: {
-        rollupOptions: {
-          preserveEntrySignatures: "strict",
-        },
+export default defineConfig(({ mode }) => {
+  const cloudflarePluginConfig =
+    mode === "development"
+      ? { inspectorPort: 9229, viteEnvironment: { name: "ssr" } }
+      : { viteEnvironment: { name: "ssr" } };
+
+  return {
+    build: {
+      rollupOptions: {
+        external: ["solid-js", "solid-js/web"],
       },
     },
-  },
-  plugins: [
-    cloudflare({
-      viteEnvironment: { name: "ssr" },
-      experimental: {
-        remoteBindings: true,
-      },
-    }),
-    tsConfigPaths(),
-    tanstackStart(),
-    viteReact(),
-  ],
+    server: {
+      port: 3000,
+    },
+    plugins: [
+      devtools(),
+      cloudflare(cloudflarePluginConfig),
+      tsConfigPaths(),
+      tanstackStart(),
+      viteReact(),
+    ],
+  };
 });
