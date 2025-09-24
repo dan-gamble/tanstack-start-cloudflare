@@ -7,7 +7,7 @@ export const Route = createFileRoute("/app/")({
 function RouteComponent() {
   return (
     <s-page heading="App">
-      <s-section>Hey!</s-section>
+      <s-section>Hey! :)</s-section>
     </s-page>
   );
 }

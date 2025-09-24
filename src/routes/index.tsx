@@ -1,5 +1,6 @@
-import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { createFileRoute, redirect, useRouter } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
+import { getRequest } from "@tanstack/react-start/server";
 import { env } from "cloudflare:workers";
 
 const KV_KEY = "count";
@@ -20,8 +21,25 @@ const updateKvCount = createServerFn({ method: "POST" })
     await env.KV.put(KV_KEY, `${currentCount + data}`);
   });
 
+const checkIfWeShouldRedirect = createServerFn({ method: "GET" }).handler(
+  () => {
+    const request = getRequest();
+    const url = new URL(request.url);
+
+    if (url.searchParams.has("shop")) {
+      console.log(`This is a request from within the admin so we'll redirect`);
+
+      throw redirect({
+        to: "/app",
+        params: url.searchParams,
+      });
+    }
+  },
+);
+
 export const Route = createFileRoute("/")({
   component: Home,
+  beforeLoad: async () => await checkIfWeShouldRedirect(),
   loader: async () => await getKvCount(),
 });
 
