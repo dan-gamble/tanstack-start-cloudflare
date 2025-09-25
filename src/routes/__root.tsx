@@ -14,6 +14,12 @@ interface RouterContext {
 
 export const Route = createRootRouteWithContext<RouterContext>()({
   head: () => ({
+    links: [
+      {
+        rel: "preconnect",
+        href: "https://cdn.shopify.com",
+      },
+    ],
     meta: [
       {
         charSet: "utf-8",
@@ -21,19 +27,6 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       {
         name: "viewport",
         content: "width=device-width, initial-scale=1",
-      },
-      {
-        title: "TanStack Start Starter",
-      },
-      {
-        rel: "preconnect",
-        href: "https://cdn.shopify.com",
-      },
-    ],
-    styles: [
-      {
-        rel: "stylesheet",
-        href: "https://cdn.shopify.com/static/fonts/inter/v4/styles.css",
       },
     ],
   }),
@@ -50,7 +43,7 @@ function RootComponent() {
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

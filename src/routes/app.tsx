@@ -2,13 +2,28 @@ import { createFileRoute, Outlet, useNavigate } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { env } from "cloudflare:workers";
 import { useEffect } from "react";
+import { APP_BRIDGE_UI_COMPONENTS_URL, APP_BRIDGE_URL } from "~/integrations/shopify/constants.tsx";
+import { handleShopifyAuth } from "../integrations/shopify/auth/functions";
 
 const getShopifyApiKey = createServerFn({ method: "GET" }).handler(async () => {
   return env.SHOPIFY_API_KEY;
 });
 
 export const Route = createFileRoute("/app")({
+  head: async () => ({
+    meta: [
+      {
+        name: 'shopify-debug',
+        content: 'web-vitals',
+      },
+      {
+        name: 'shopify-api-key',
+        content: await getShopifyApiKey(),
+      },
+    ]
+  }),
   component: App,
+  beforeLoad: async () => await handleShopifyAuth(),
   loader: async () => ({
     shopifyApiKey: await getShopifyApiKey(),
   }),
@@ -20,7 +35,7 @@ function App() {
   return (
     <>
       <AppBridge apiKey={shopifyApiKey} />
-      <script src="https://cdn.shopify.com/shopifycloud/polaris.js" />
+      <script src={APP_BRIDGE_UI_COMPONENTS_URL} />
 
       <Outlet />
     </>
@@ -50,7 +65,7 @@ function AppBridge({ apiKey }: { apiKey: string }) {
 
   return (
     <script
-      src="https://cdn.shopify.com/shopifycloud/app-bridge.js"
+      src={APP_BRIDGE_URL}
       data-api-key={apiKey}
     />
   );

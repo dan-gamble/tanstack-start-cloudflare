@@ -29,9 +29,10 @@ const checkIfWeShouldRedirect = createServerFn({ method: "GET" }).handler(
     if (url.searchParams.has("shop")) {
       console.log(`This is a request from within the admin so we'll redirect`);
 
+      console.log(`url.searchParams`, url.searchParams.toString());
+
       throw redirect({
-        to: "/app",
-        params: url.searchParams,
+        href: `/app?${url.searchParams.toString()}`,
       });
     }
   },

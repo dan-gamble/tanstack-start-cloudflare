@@ -8,7 +8,10 @@
     "app:build": "vite build && tsc --noEmit",
     "dev": "shopify app dev --use-localhost",
     "build": "vite build",
-    "cf-typegen": "wrangler types"
+    "cf-typegen": "wrangler types",
+    "db:generate": "dotenv -- drizzle-kit generate",
+    "db:migrate": "wrangler d1 migrations apply --local DB",
+    "db:migrate-production": "wrangler d1 migrations apply --remote DB"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.13.4",
@@ -17,8 +20,9 @@
     "@types/bun": "latest",
     "@types/react": "^19.1.13",
     "@types/react-dom": "^19.1.9",
+    "drizzle-kit": "^0.31.4",
     "vite-tsconfig-paths": "^5.1.4",
-    "wrangler": "^4.39.0"
+    "wrangler": "^4.40.0"
   },
   "peerDependencies": {
     "typescript": "^5.9.2"
@@ -31,12 +35,14 @@
     "@tanstack/react-form": "^1.23.1",
     "@tanstack/react-query": "^5.90.2",
     "@tanstack/react-query-devtools": "^5.90.2",
-    "@tanstack/react-router": "^1.132.2",
-    "@tanstack/react-router-devtools": "^1.132.2",
-    "@tanstack/react-router-ssr-query": "^1.132.2",
-    "@tanstack/react-start": "^1.132.2",
-    "@tanstack/router-plugin": "^1.132.2",
+    "@tanstack/react-router": "^1.132.6",
+    "@tanstack/react-router-devtools": "^1.132.6",
+    "@tanstack/react-router-ssr-query": "^1.132.6",
+    "@tanstack/react-start": "^1.132.6",
+    "@tanstack/router-plugin": "^1.132.6",
     "@vitejs/plugin-react": "^5.0.3",
+    "drizzle-orm": "^0.44.5",
+    "jose": "^6.1.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "vite": "^7.1.7",

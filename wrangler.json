@@ -4,9 +4,25 @@
   "compatibility_date": "2025-09-02",
   "compatibility_flags": ["nodejs_compat"],
   "main": "src/server.ts",
+  "dev": {
+    "ip": "0.0.0.0",
+    "port": 8647
+  },
+  "upload_source_maps": true,
+  "placement": {
+    "mode": "smart"
+  },
   "observability": {
     "enabled": true
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_id": "31b0043d-c446-4b52-812f-7cbf30f5ceb1",
+      "database_name": "tanstack",
+      "migrations_dir": "./src/db/migrations"
+    }
+  ],
   "kv_namespaces": [
     {
       "binding": "KV",
