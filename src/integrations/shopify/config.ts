@@ -1,5 +1,5 @@
 import { env } from "cloudflare:workers";
-import { SHOPIFY_API_VERSION } from "./constants";
+import { SHOPIFY_API_VERSION } from "~/integrations/shopify/constants";
 
 export const shopifyConfig = {
   apiKey: env.SHOPIFY_API_KEY,

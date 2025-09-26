@@ -1,7 +1,8 @@
-import { createSession } from "~/integrations/shopify/sessions.ts";
-import { shopifyConfig } from "../config";
+import type { Session } from "~/integrations/shopify/session/session";
+import { createSession } from "~/integrations/shopify/session/storage";
+import { shopifyConfig } from "~/integrations/shopify/config";
 import { ShopifyException } from "../error";
-import { decodeSessionToken, extractSessionToken } from "./session-token";
+import { decodeSessionToken, extractSessionToken } from "~/integrations/shopify/auth/session-token";
 import { sanitizeShop } from "./utils/shop";
 
 export interface AccessTokenResponse {
@@ -47,42 +48,25 @@ const TokenExchangeGrantType =
   'urn:ietf:params:oauth:grant-type:token-exchange';
 const IdTokenType = 'urn:ietf:params:oauth:token-type:id_token';
 
-export async function tokenExchange(request: Request, requestedTokenType: RequestedTokenType = RequestedTokenType.OfflineAccessToken) {
-  const encodedSessionToken = extractSessionToken(request);
-
-  console.debug("Encoded session token", {
-    encodedSessionToken,
-  });
-
-  if (encodedSessionToken === "") {
-    throw new ShopifyException("Unable to find session token", {
-      type: "SESSION",
-      status: 403,
-    })
-  }
-
-  const decodedSessionToken = await decodeSessionToken(
+export async function tokenExchange(request: Request, {
+  requestedTokenType = RequestedTokenType.OfflineAccessToken,
+  sessionToken,
+  shop,
+}: {
+  requestedTokenType?: RequestedTokenType,
+  sessionToken: string,
+  shop: string,
+}) {
+  await decodeSessionToken(
     request,
-    encodedSessionToken,
+    sessionToken,
   );
-
-  console.debug("Decoded session token", {
-    decodedSessionToken,
-  });
-
-  const shopDomain = sanitizeShop(new URL(decodedSessionToken.dest).hostname);
-  if (!shopDomain) {
-    throw new ShopifyException("Received invalid shop argument", {
-      status: 400,
-      type: "SHOP",
-    });
-  }
 
   const body = {
     client_id: shopifyConfig.apiKey,
     client_secret: shopifyConfig.apiSecretKey,
     grant_type: TokenExchangeGrantType,
-    subject_token: encodedSessionToken,
+    subject_token: sessionToken,
     subject_token_type: IdTokenType,
     requested_token_type: requestedTokenType,
   } as const;
@@ -91,8 +75,10 @@ export async function tokenExchange(request: Request, requestedTokenType: Reques
     body,
   });
 
+  const cleanShop = sanitizeShop(shop);
+
   const response = await fetch(
-    `https://${shopDomain}/admin/oauth/access_token`,
+    `https://${cleanShop}/admin/oauth/access_token`,
     {
       method: "POST",
       body: JSON.stringify(body),
@@ -116,7 +102,7 @@ export async function tokenExchange(request: Request, requestedTokenType: Reques
   return {
     session: createSession({
       accessTokenResponse,
-      shop: shopDomain,
+      shop,
       state: "",
     }),
   };

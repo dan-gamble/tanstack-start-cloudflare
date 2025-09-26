@@ -3,7 +3,7 @@
     // Environment setup & latest features
     "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "types": [
-      "./worker-configuration.d.ts",
+      "./worker-configuration.d",
       "vite/client",
       "@shopify/app-bridge-ui-types"
     ],
@@ -15,7 +15,6 @@
 
     // Bundler mode
     "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "noEmit": true,
 

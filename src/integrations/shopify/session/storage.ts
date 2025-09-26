@@ -1,37 +1,7 @@
 import { env } from "cloudflare:workers";
-import { z } from 'zod';
-import type { AccessTokenResponse, OfflineAccessResponse, OnlineAccessInfo, OnlineAccessResponse } from "~/integrations/shopify/auth/token-exchange.tsx";
-import { getJwtSessionId, getOfflineId } from "./session-utils";
-
-export const OnlineAccessUserSchema = z.object({
-  id: z.number(),
-  first_name: z.string(),
-  last_name: z.string(),
-  email: z.string(),
-  email_verified: z.boolean(),
-  account_owner: z.boolean(),
-  locale: z.string(),
-  collaborator: z.boolean(),
-});
-
-export const OnlineAccessInfoSchema = z.object({
-  expires_in: z.number(),
-  associated_user_scope: z.string(),
-  associated_user: OnlineAccessUserSchema,
-});
-
-export const ShopifySessionSchema = z.object({
-  id: z.string(),
-  shop: z.string(),
-  state: z.string(),
-  isOnline: z.boolean(),
-  scope: z.string().optional(),
-  expires: z.date().optional(),
-  accessToken: z.string().optional(),
-  onlineAccessInfo: OnlineAccessInfoSchema.optional(),
-});
-
-export type ShopifySession = z.infer<typeof ShopifySessionSchema>;
+import type { AccessTokenResponse, OfflineAccessResponse, OnlineAccessInfo, OnlineAccessResponse } from "~/integrations/shopify/auth/token-exchange";
+import { getJwtSessionId, getOfflineId } from "~/integrations/shopify/session-utils";
+import { Session } from "~/integrations/shopify/session/session";
 
 class SessionStorage {
   private namespace: KVNamespace
@@ -44,14 +14,16 @@ class SessionStorage {
     this.namespace = namespace;
   }
 
-  public async get (id: string): Promise<ShopifySession | null> {
-    const session = await this.namespace.get(id, "json")
-    if (!session) return null
+  public async get (id: string): Promise<Session | null> {
+    const sessionData = await this.namespace.get<ReturnType<Session["toPropertyArray"]>>(id, "json")
+    if (!sessionData) return null
 
-    return ShopifySessionSchema.parse(session)
+    return sessionData
+      ? Session.fromPropertyArray(sessionData)
+      : null
   }
 
-  public async getByShopifyDomain (shop: string): Promise<ShopifySession | null> {
+  public async getByShopifyDomain (shop: string): Promise<Session | null> {
     const sessionIds = await this.namespace.get<string[]>(
       this.getShopSessionIdsKey(shop),
       "json"
@@ -65,10 +37,10 @@ class SessionStorage {
     return await this.get(sessionId)
   }
 
-  public async put (session: ShopifySession) {
+  public async put (session: Session) {
     await this.namespace.put(
       session.id,
-      JSON.stringify(session),
+      JSON.stringify(session.toPropertyArray()),
       {
         expirationTtl: session.expires
           ? Math.floor((session.expires.getTime() - Date.now()) / 1000)
@@ -107,7 +79,9 @@ class SessionStorage {
     const key = this.getShopSessionIdsKey(shop);
     const shopIds = (await this.namespace.get<string[]>(key, "json") ?? [])
 
-    await this.namespace.put(key, JSON.stringify([...shopIds, ...ids]))
+    await this.namespace.put(key, JSON.stringify(
+      [...new Set([...shopIds, ...ids])]
+    ))
   }
 
   private async removeShopIds (shop: string, ids: string[]) {
@@ -159,7 +133,7 @@ export function createSession ({
     };
   };
 
-  return ShopifySessionSchema.parse({
+  return new Session({
     shop,
     state,
     isOnline,

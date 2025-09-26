@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { shopifyAuthMiddleware } from "~/integrations/shopify/auth/middleware.ts";
+import { shopifyAuthMiddleware } from "~/integrations/shopify/auth/middleware";
 
 const loader = createServerFn({ method: "GET" })
   .middleware([shopifyAuthMiddleware])
   .handler(async ({ context }) => {
-    console.log(context.session)
+    console.log(context)
   })
 
 export const Route = createFileRoute("/app/")({

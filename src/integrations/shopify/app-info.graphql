@@ -1,0 +1,8 @@
+query appId {
+  shop {
+    id
+  }
+  app {
+    id
+  }
+}

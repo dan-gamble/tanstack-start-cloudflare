@@ -1,46 +1,82 @@
 import { createMiddleware } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
-import { db } from "~/db";
-import { shops } from "~/db/schema/shops.ts";
-import { tokenExchange } from "~/integrations/shopify/auth/token-exchange.tsx";
-import { throwShopifyOptionsResponse } from "~/integrations/shopify/auth/utils/cors.tsx";
-import { Sessions } from "~/integrations/shopify/sessions.ts";
+import { authenticate } from "~/integrations/shopify/auth/authenticate";
+import {
+  ensureSessionTokenSearchParamIfRequired,
+  getSessionTokenContext,
+  getSessionTokenHeader,
+} from "~/integrations/shopify/auth/session-token";
+import {
+  ensureCORSHeaders,
+  respondToBotRequest,
+  respondToBouncePageRequest,
+  respondToExitIframeRequest,
+  respondToOptionsRequest,
+} from "~/integrations/shopify/auth/utils/response";
+import { getShopFromRequest } from "~/integrations/shopify/auth/utils/shop";
+import { validateShopAndHostParams } from "~/integrations/shopify/auth/utils/validate-shop-and-host-params";
+import { createShopifyClient } from "~/integrations/shopify/graphql-client";
+import type { Session } from "~/integrations/shopify/session/session";
+import { Sessions } from "~/integrations/shopify/session/storage";
 
 export const shopifyAuthMiddleware = createMiddleware({ type: "function" })
   .server(async ({ next }) => {
     const request = getRequest();
 
-    if (request.method === "OPTIONS") {
-      throwShopifyOptionsResponse(request);
-    }
+    try {
+      respondToBotRequest(request);
+      respondToOptionsRequest(request);
+      await respondToBouncePageRequest(request);
+      await respondToExitIframeRequest(request);
 
-    const { session: offlineSession } = await tokenExchange(request);
+      if (!getSessionTokenHeader(request)) {
+        validateShopAndHostParams(request);
 
-    await Sessions.put(offlineSession);
-
-    // Not sure if we need online access tokens
-
-    // console.info("Requesting online access token", { shop: offlineSession.shop });
-    //
-    // const { session: onlineSession } = await tokenExchange(request, RequestedTokenType.OnlineAccessToken);
-    //
-    // await Sessions.put(onlineSession);
-
-    await db
-      .insert(shops)
-      .values({
-        shopDomain: offlineSession.shop,
-      })
-      .onConflictDoNothing()
-
-    console.debug("Request is valid, loaded session from session token", {
-      shop: offlineSession.shop,
-      isOnline: offlineSession.isOnline,
-    })
-
-    return next({
-      context: {
-        session: offlineSession
+        await ensureSessionTokenSearchParamIfRequired(request);
       }
-    });
+
+      console.info("Authenticating admin request", {
+        shop: getShopFromRequest(request),
+      })
+
+      const { shop, sessionId, sessionToken } = await getSessionTokenContext(request);
+
+      console.debug("Loading session from storage", { shop, sessionId });
+
+      const existingSession = sessionId
+        ? await Sessions.get(sessionId)
+        : undefined;
+
+      const session = await authenticate(request, {
+        session: existingSession,
+        sessionToken,
+        shop,
+      })
+
+      return next({
+        context: createShopifyAuthContext(session),
+      });
+    } catch (errorOrResponse: any) {
+      if (errorOrResponse instanceof Response) {
+        console.debug("Authenticate returned a response", {
+          shop: getShopFromRequest(request),
+        });
+
+        ensureCORSHeaders(request, errorOrResponse);
+      }
+
+      throw errorOrResponse;
+    }
   });
+
+function createShopifyAuthContext (
+  session: Session,
+) {
+  return {
+    client: createShopifyClient({
+      accessToken: session.accessToken,
+      shop: session.shop,
+    }),
+    session,
+  }
+}

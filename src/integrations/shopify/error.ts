@@ -32,3 +32,5 @@ export class ShopifyException extends Error {
     });
   }
 }
+
+export class InvalidHostException extends ShopifyException {}

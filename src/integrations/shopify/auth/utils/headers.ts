@@ -1,5 +1,5 @@
-import { sanitizeShop } from "~/integrations/shopify/auth/utils/shop.ts";
-import { APP_BRIDGE_UI_COMPONENTS_URL, APP_BRIDGE_URL } from "~/integrations/shopify/constants.tsx";
+import { sanitizeShop } from "~/integrations/shopify/auth/utils/shop";
+import { APP_BRIDGE_UI_COMPONENTS_URL, APP_BRIDGE_URL } from "~/integrations/shopify/constants";
 
 export function addShopifyHeaders(request: Request, responseHeaders: Headers) {
   const url = new URL(request.url);

@@ -2,8 +2,8 @@ import { createFileRoute, Outlet, useNavigate } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { env } from "cloudflare:workers";
 import { useEffect } from "react";
-import { APP_BRIDGE_UI_COMPONENTS_URL, APP_BRIDGE_URL } from "~/integrations/shopify/constants.tsx";
-import { handleShopifyAuth } from "../integrations/shopify/auth/functions";
+import { handleShopifyAuth } from "~/integrations/shopify/auth/functions";
+import { APP_BRIDGE_UI_COMPONENTS_URL, APP_BRIDGE_URL } from "~/integrations/shopify/constants";
 
 const getShopifyApiKey = createServerFn({ method: "GET" }).handler(async () => {
   return env.SHOPIFY_API_KEY;

@@ -1,8 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { addShopifyHeaders } from "~/integrations/shopify/auth/utils/headers.ts";
-import { sanitizeShop } from "~/integrations/shopify/auth/utils/shop.ts";
-import { shopifyConfig } from "~/integrations/shopify/config.tsx";
-import { APP_BRIDGE_UI_COMPONENTS_URL, APP_BRIDGE_URL } from "~/integrations/shopify/constants.tsx";
+import { addShopifyHeaders } from "~/integrations/shopify/auth/utils/headers";
+import { sanitizeShop } from "~/integrations/shopify/auth/utils/shop";
+import { shopifyConfig } from "~/integrations/shopify/config";
+import { APP_BRIDGE_UI_COMPONENTS_URL, APP_BRIDGE_URL } from "~/integrations/shopify/constants";
 
 export const Route = createFileRoute('/shopify/auth/session-token-bounce')({
   server: {
