@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppDashboardRouteImport } from './routes/app.dashboard'
+import { Route as ApiStoresRouteImport } from './routes/api.stores'
 import { Route as ShopifyAuthSessionTokenBounceRouteImport } from './routes/shopify.auth.session-token-bounce'
 
 const AppRoute = AppRouteImport.update({
@@ -29,6 +30,11 @@ const AppDashboardRoute = AppDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AppRoute,
 } as any)
+const ApiStoresRoute = ApiStoresRouteImport.update({
+  id: '/api/stores',
+  path: '/api/stores',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopifyAuthSessionTokenBounceRoute =
   ShopifyAuthSessionTokenBounceRouteImport.update({
     id: '/shopify/auth/session-token-bounce',
@@ -39,12 +45,14 @@ const ShopifyAuthSessionTokenBounceRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
+  '/api/stores': typeof ApiStoresRoute
   '/app/dashboard': typeof AppDashboardRoute
   '/shopify/auth/session-token-bounce': typeof ShopifyAuthSessionTokenBounceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
+  '/api/stores': typeof ApiStoresRoute
   '/app/dashboard': typeof AppDashboardRoute
   '/shopify/auth/session-token-bounce': typeof ShopifyAuthSessionTokenBounceRoute
 }
@@ -52,6 +60,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
+  '/api/stores': typeof ApiStoresRoute
   '/app/dashboard': typeof AppDashboardRoute
   '/shopify/auth/session-token-bounce': typeof ShopifyAuthSessionTokenBounceRoute
 }
@@ -60,14 +69,21 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/app'
+    | '/api/stores'
     | '/app/dashboard'
     | '/shopify/auth/session-token-bounce'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/app' | '/app/dashboard' | '/shopify/auth/session-token-bounce'
+  to:
+    | '/'
+    | '/app'
+    | '/api/stores'
+    | '/app/dashboard'
+    | '/shopify/auth/session-token-bounce'
   id:
     | '__root__'
     | '/'
     | '/app'
+    | '/api/stores'
     | '/app/dashboard'
     | '/shopify/auth/session-token-bounce'
   fileRoutesById: FileRoutesById
@@ -75,6 +91,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRouteWithChildren
+  ApiStoresRoute: typeof ApiStoresRoute
   ShopifyAuthSessionTokenBounceRoute: typeof ShopifyAuthSessionTokenBounceRoute
 }
 
@@ -101,6 +118,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDashboardRouteImport
       parentRoute: typeof AppRoute
     }
+    '/api/stores': {
+      id: '/api/stores'
+      path: '/api/stores'
+      fullPath: '/api/stores'
+      preLoaderRoute: typeof ApiStoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shopify/auth/session-token-bounce': {
       id: '/shopify/auth/session-token-bounce'
       path: '/shopify/auth/session-token-bounce'
@@ -124,6 +148,7 @@ const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
+  ApiStoresRoute: ApiStoresRoute,
   ShopifyAuthSessionTokenBounceRoute: ShopifyAuthSessionTokenBounceRoute,
 }
 export const routeTree = rootRouteImport
@@ -131,9 +156,11 @@ export const routeTree = rootRouteImport
   ._addFileTypes<FileRouteTypes>()
 
 import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
+import type { startInstance } from './start.ts'
 declare module '@tanstack/react-start' {
   interface Register {
+    ssr: true
     router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
   }
 }

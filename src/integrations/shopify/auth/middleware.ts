@@ -19,8 +19,8 @@ import { createShopifyClient } from "~/integrations/shopify/graphql-client";
 import type { Session } from "~/integrations/shopify/session/session";
 import { Sessions } from "~/integrations/shopify/session/storage";
 
-export const shopifyAuthMiddleware = createMiddleware({ type: "function" })
-  .server(async ({ filename, functionId, next }) => {
+export const shopifyAuthMiddleware = createMiddleware()
+  .server(async ({ next }) => {
     const request = getRequest();
 
     try {
@@ -57,8 +57,6 @@ export const shopifyAuthMiddleware = createMiddleware({ type: "function" })
 
       console.debug("Creating auth context", {
         context,
-        filename,
-        functionId,
       })
 
       return next({

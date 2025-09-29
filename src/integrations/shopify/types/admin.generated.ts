@@ -21,8 +21,21 @@ export type CreateStoreMetaobjectMutation = { metaobjectCreate?: AdminTypes.Mayb
       & { title?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>>, address1?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>>, address2?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>>, city?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>>, postcode?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>> }
     )> }> };
 
+export type StoresQueryVariables = AdminTypes.Exact<{
+  first: AdminTypes.Scalars['Int']['input'];
+  after?: AdminTypes.InputMaybe<AdminTypes.Scalars['String']['input']>;
+}>;
+
+
+export type StoresQuery = { metaobjects: { nodes: Array<(
+      Pick<AdminTypes.Metaobject, 'id' | 'type'>
+      & { title?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>>, address1?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>>, address2?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>>, city?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>>, postcode?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>> }
+    )>, pageInfo: Pick<AdminTypes.PageInfo, 'hasNextPage' | 'endCursor'> } };
+
 interface GeneratedQueryTypes {
   "#graphql\n      query ShopQuery {\n        app {\n          id\n        }\n        shop {\n          currencyCode\n          currencySettings (first: 1) {\n            nodes {\n              currencyCode\n              currencyName\n              enabled\n            }\n          }\n          id\n          ianaTimezone\n          timezoneAbbreviation\n          myshopifyDomain\n          name\n          primaryDomain {\n            url\n          }\n        }\n        shopLocales {\n          name\n          locale\n          primary\n          published\n        }\n      }": {return: ShopQueryQuery, variables: ShopQueryQueryVariables},
+  "#graphql\n    query Stores ($first: Int!, $after: String) {\n      metaobjects (type: \"$app:store\", first: $first, after: $after) {\n        nodes {\n          id\n          type\n          title: field(key: \"title\") { value }\n          address1: field(key: \"address_1\") { value },\n          address2: field(key: \"address_2\") { value },\n          city: field(key: \"city\") { value },\n          postcode: field(key: \"postcode\") { value },\n        }\n        pageInfo {\n          hasNextPage\n          endCursor\n        }\n      }\n    }\n    ": {return: StoresQuery, variables: StoresQueryVariables},
+  "#graphql\n        query Stores ($first: Int!, $after: String) {\n          metaobjects (type: \"$app:store\", first: $first, after: $after) {\n            nodes {\n              id\n              type\n              title: field(key: \"title\") { value }\n              address1: field(key: \"address_1\") { value },\n              address2: field(key: \"address_2\") { value },\n              city: field(key: \"city\") { value },\n              postcode: field(key: \"postcode\") { value },\n            }\n            pageInfo {\n              hasNextPage\n              endCursor\n            }\n          }\n        }\n        ": {return: StoresQuery, variables: StoresQueryVariables},
 }
 
 interface GeneratedMutationTypes {

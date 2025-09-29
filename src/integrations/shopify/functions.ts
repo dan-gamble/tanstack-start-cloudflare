@@ -5,6 +5,7 @@ import { z } from "zod";
 import { db } from "~/db";
 import { shops } from "~/db/schema/shops";
 import { shopifyAuthMiddleware } from "~/integrations/shopify/auth/middleware";
+import { queryClient } from "~/integrations/tanstack-query/root-provider";
 
 export const getShopifyApiKey = createServerFn({ method: "GET" }).handler(async () => {
   return env.SHOPIFY_API_KEY;
