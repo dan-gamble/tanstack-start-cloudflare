@@ -20,7 +20,7 @@ import type { Session } from "~/integrations/shopify/session/session";
 import { Sessions } from "~/integrations/shopify/session/storage";
 
 export const shopifyAuthMiddleware = createMiddleware({ type: "function" })
-  .server(async ({ next }) => {
+  .server(async ({ filename, functionId, next }) => {
     const request = getRequest();
 
     try {
@@ -53,8 +53,16 @@ export const shopifyAuthMiddleware = createMiddleware({ type: "function" })
         shop,
       })
 
+      const context = createShopifyAuthContext(session)
+
+      console.debug("Creating auth context", {
+        context,
+        filename,
+        functionId,
+      })
+
       return next({
-        context: createShopifyAuthContext(session),
+        context,
       });
     } catch (errorOrResponse: any) {
       if (errorOrResponse instanceof Response) {

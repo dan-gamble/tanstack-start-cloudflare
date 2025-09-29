@@ -3,16 +3,30 @@
 /* eslint-disable */
 import * as AdminTypes from './admin.types';
 
-export type AppIdQueryVariables = AdminTypes.Exact<{ [key: string]: never; }>;
+export type ShopQueryQueryVariables = AdminTypes.Exact<{ [key: string]: never; }>;
 
 
-export type AppIdQuery = { shop: Pick<AdminTypes.Shop, 'id'>, app?: AdminTypes.Maybe<Pick<AdminTypes.App, 'id'>> };
+export type ShopQueryQuery = { app?: AdminTypes.Maybe<Pick<AdminTypes.App, 'id'>>, shop: (
+    Pick<AdminTypes.Shop, 'currencyCode' | 'id' | 'ianaTimezone' | 'timezoneAbbreviation' | 'myshopifyDomain' | 'name'>
+    & { currencySettings: { nodes: Array<Pick<AdminTypes.CurrencySetting, 'currencyCode' | 'currencyName' | 'enabled'>> }, primaryDomain: Pick<AdminTypes.Domain, 'url'> }
+  ), shopLocales: Array<Pick<AdminTypes.ShopLocale, 'name' | 'locale' | 'primary' | 'published'>> };
+
+export type CreateStoreMetaobjectMutationVariables = AdminTypes.Exact<{
+  fields: Array<AdminTypes.MetaobjectFieldInput> | AdminTypes.MetaobjectFieldInput;
+}>;
+
+
+export type CreateStoreMetaobjectMutation = { metaobjectCreate?: AdminTypes.Maybe<{ metaobject?: AdminTypes.Maybe<(
+      Pick<AdminTypes.Metaobject, 'id' | 'type'>
+      & { title?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>>, address1?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>>, address2?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>>, city?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>>, postcode?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>> }
+    )> }> };
 
 interface GeneratedQueryTypes {
-  "#graphql\n\t  query appId {\n\t    shop {\n\t      id\n\t    }\n\t    app {\n\t      id\n\t    }\n\t  }\n\t": {return: AppIdQuery, variables: AppIdQueryVariables},
+  "#graphql\n      query ShopQuery {\n        app {\n          id\n        }\n        shop {\n          currencyCode\n          currencySettings (first: 1) {\n            nodes {\n              currencyCode\n              currencyName\n              enabled\n            }\n          }\n          id\n          ianaTimezone\n          timezoneAbbreviation\n          myshopifyDomain\n          name\n          primaryDomain {\n            url\n          }\n        }\n        shopLocales {\n          name\n          locale\n          primary\n          published\n        }\n      }": {return: ShopQueryQuery, variables: ShopQueryQueryVariables},
 }
 
 interface GeneratedMutationTypes {
+  "#graphql\n    mutation CreateStoreMetaobject ($fields: [MetaobjectFieldInput!]!) {\n      metaobjectCreate(metaobject: {\n        type: \"$app:store\",\n        fields: $fields\n      }) {\n        metaobject {\n          id\n          type\n          title: field(key: \"title\") { value }\n          address1: field(key: \"address_1\") { value },\n          address2: field(key: \"address_2\") { value },\n          city: field(key: \"city\") { value },\n          postcode: field(key: \"postcode\") { value },\n        }\n      }\n    }\n    ": {return: CreateStoreMetaobjectMutation, variables: CreateStoreMetaobjectMutationVariables},
 }
 type InputMaybe<T> = AdminTypes.InputMaybe<T>;
 export interface AdminQueries extends GeneratedQueryTypes {}

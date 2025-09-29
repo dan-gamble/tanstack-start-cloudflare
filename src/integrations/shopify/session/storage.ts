@@ -137,7 +137,7 @@ export function createSession ({
     shop,
     state,
     isOnline,
-    accessTokenResponse: accessTokenResponse.access_token,
+    accessToken: accessTokenResponse.access_token,
     scope: accessTokenResponse.scope,
     ...(
       isOnline

@@ -81,7 +81,6 @@ export class ShopifyGraphQLClient extends RpcTarget {
     };
 
     const shopifyGraphQLClient = createGraphQLClient({
-      customFetchApi: fetch,
       headers: this.config.headers,
       url: this.config.apiUrl,
     });
@@ -119,18 +118,10 @@ export class ShopifyGraphQLClient extends RpcTarget {
   async request<Operation extends keyof AdminOperations>(
     ...props: ApiClientRequestParams<Operation, AdminOperations>
   ) {
-    const startTime = performance.now();
-
     await this.enforceRateLimit();
 
     try {
       const response = await this.client.request(...props);
-
-      const responeEndTime = performance.now();
-      const responseDuration = responeEndTime - startTime;
-      // Logger.trackTime("graphql", responseDuration);
-
-      // graphQLLogger.operation(responseDuration, ...props);
 
       if (response.extensions?.cost) {
         await this.updateRateLimitState(response.extensions.cost);

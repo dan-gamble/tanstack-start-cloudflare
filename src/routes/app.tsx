@@ -1,35 +1,34 @@
 import { createFileRoute, Outlet, useNavigate } from "@tanstack/react-router";
-import { createServerFn } from "@tanstack/react-start";
-import { env } from "cloudflare:workers";
 import { useEffect } from "react";
 import { handleShopifyAuth } from "~/integrations/shopify/auth/functions";
 import { APP_BRIDGE_UI_COMPONENTS_URL, APP_BRIDGE_URL } from "~/integrations/shopify/constants";
+import { getShopifyApiKey, setAppInfo } from "~/integrations/shopify/functions";
 
-const getShopifyApiKey = createServerFn({ method: "GET" }).handler(async () => {
-  return env.SHOPIFY_API_KEY;
-});
-
-export const Route = createFileRoute("/app")({
-  head: async () => ({
-    meta: [
-      {
-        name: 'shopify-debug',
-        content: 'web-vitals',
-      },
-      {
-        name: 'shopify-api-key',
-        content: await getShopifyApiKey(),
-      },
-    ]
-  }),
+ export const Route = createFileRoute("/app")({
+  head: async () => (
+    {
+      meta: [
+        {
+          name: "shopify-debug",
+          content: "web-vitals",
+        },
+      ],
+    }
+  ),
   component: App,
   beforeLoad: async () => await handleShopifyAuth(),
-  loader: async () => ({
-    shopifyApiKey: await getShopifyApiKey(),
-  }),
+  loader: async ({ route }) => {
+    console.log("/app", { route });
+
+    await setAppInfo()
+
+    return {
+      shopifyApiKey: await getShopifyApiKey(),
+    };
+  },
 });
 
-function App() {
+function App () {
   const { shopifyApiKey } = Route.useLoaderData();
 
   return (
@@ -42,12 +41,14 @@ function App() {
   );
 }
 
-function AppBridge({ apiKey }: { apiKey: string }) {
+function AppBridge ({ apiKey }: { apiKey: string }) {
   const navigate = useNavigate();
 
   useEffect(() => {
     const handleNavigate = (event: Event) => {
-      const href = (event.target as HTMLElement)?.getAttribute("href");
+      const href = (
+        event.target as HTMLElement
+      )?.getAttribute("href");
 
       if (href) {
         navigate({

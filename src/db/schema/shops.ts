@@ -2,7 +2,7 @@ import { sql } from "drizzle-orm";
 import { index, int, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 export const shops = sqliteTable(
-  "shop",
+  "shops",
   {
     shopDomain: text().primaryKey(),
 
@@ -17,5 +17,3 @@ export const shops = sqliteTable(
   },
   (table) => [index("shops_shop_domain_idx").on(table.shopDomain)],
 );
-
-export type SelectShop = typeof shops.$inferSelect;
