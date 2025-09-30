@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { env } from "cloudflare:workers";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
+import { CheckoutBrandingSchema } from "~/components/branding/schema.ts";
 import { db } from "~/db";
 import { shops } from "~/db/schema/shops";
 import { shopifyAuthMiddleware } from "~/integrations/shopify/auth/middleware";
@@ -137,4 +138,60 @@ export const createServerMetaobject = createServerFn({ method: "POST" })
     })
 
     console.log(metaobject.data)
+  })
+
+export const updateCheckoutBranding = createServerFn({ method: "POST" })
+  .inputValidator(data => CheckoutBrandingSchema.parse(data))
+  .middleware([shopifyAuthMiddleware])
+  .handler(async ({ context, data }) => {
+    console.log("updateCheckoutBranding", { data });
+
+    const response = await context.client.request(`#graphql
+      mutation UpdateCheckoutBranding($checkoutProfileId: ID!, $input: CheckoutBrandingInput!) {
+        checkoutBrandingUpsert(checkoutProfileId: $checkoutProfileId, checkoutBrandingInput: $input) {
+          checkoutBranding {
+            customizations {
+              headingLevel1 {
+                typography {
+                  font
+                  kerning
+                  letterCase
+                  size
+                  weight
+                }
+              }
+              headingLevel2 {
+                typography {
+                  font
+                  kerning
+                  letterCase
+                  size
+                  weight
+                }
+              }
+              headingLevel3 {
+                typography {
+                  font
+                  kerning
+                  letterCase
+                  size
+                  weight
+                }
+              }
+            }
+          }
+          userErrors {
+            field
+            message
+          }
+        }
+      }
+    `, {
+      variables: {
+        checkoutProfileId: "gid://shopify/CheckoutProfile/5874942282",
+        input: data,
+      }
+    })
+
+    console.log(JSON.stringify(response.data, null, 2))
   })

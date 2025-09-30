@@ -15,6 +15,7 @@
     "allowJs": true,
 
     // Bundler mode
+    "allowImportingTsExtensions": true,
     "moduleResolution": "bundler",
     "verbatimModuleSyntax": true,
     "noEmit": true,

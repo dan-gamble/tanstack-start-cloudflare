@@ -21,6 +21,14 @@ export type CreateStoreMetaobjectMutation = { metaobjectCreate?: AdminTypes.Mayb
       & { title?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>>, address1?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>>, address2?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>>, city?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>>, postcode?: AdminTypes.Maybe<Pick<AdminTypes.MetaobjectField, 'value'>> }
     )> }> };
 
+export type UpdateCheckoutBrandingMutationVariables = AdminTypes.Exact<{
+  checkoutProfileId: AdminTypes.Scalars['ID']['input'];
+  input: AdminTypes.CheckoutBrandingInput;
+}>;
+
+
+export type UpdateCheckoutBrandingMutation = { checkoutBrandingUpsert?: AdminTypes.Maybe<{ checkoutBranding?: AdminTypes.Maybe<{ customizations?: AdminTypes.Maybe<{ headingLevel1?: AdminTypes.Maybe<{ typography?: AdminTypes.Maybe<Pick<AdminTypes.CheckoutBrandingTypographyStyle, 'font' | 'kerning' | 'letterCase' | 'size' | 'weight'>> }>, headingLevel2?: AdminTypes.Maybe<{ typography?: AdminTypes.Maybe<Pick<AdminTypes.CheckoutBrandingTypographyStyle, 'font' | 'kerning' | 'letterCase' | 'size' | 'weight'>> }>, headingLevel3?: AdminTypes.Maybe<{ typography?: AdminTypes.Maybe<Pick<AdminTypes.CheckoutBrandingTypographyStyle, 'font' | 'kerning' | 'letterCase' | 'size' | 'weight'>> }> }> }>, userErrors: Array<Pick<AdminTypes.CheckoutBrandingUpsertUserError, 'field' | 'message'>> }> };
+
 export type StoresQueryVariables = AdminTypes.Exact<{
   first: AdminTypes.Scalars['Int']['input'];
   after?: AdminTypes.InputMaybe<AdminTypes.Scalars['String']['input']>;
@@ -40,6 +48,7 @@ interface GeneratedQueryTypes {
 
 interface GeneratedMutationTypes {
   "#graphql\n    mutation CreateStoreMetaobject ($fields: [MetaobjectFieldInput!]!) {\n      metaobjectCreate(metaobject: {\n        type: \"$app:store\",\n        fields: $fields\n      }) {\n        metaobject {\n          id\n          type\n          title: field(key: \"title\") { value }\n          address1: field(key: \"address_1\") { value },\n          address2: field(key: \"address_2\") { value },\n          city: field(key: \"city\") { value },\n          postcode: field(key: \"postcode\") { value },\n        }\n      }\n    }\n    ": {return: CreateStoreMetaobjectMutation, variables: CreateStoreMetaobjectMutationVariables},
+  "#graphql\n      mutation UpdateCheckoutBranding($checkoutProfileId: ID!, $input: CheckoutBrandingInput!) {\n        checkoutBrandingUpsert(checkoutProfileId: $checkoutProfileId, checkoutBrandingInput: $input) {\n          checkoutBranding {\n            customizations {\n              headingLevel1 {\n                typography {\n                  font\n                  kerning\n                  letterCase\n                  size\n                  weight\n                }\n              }\n              headingLevel2 {\n                typography {\n                  font\n                  kerning\n                  letterCase\n                  size\n                  weight\n                }\n              }\n              headingLevel3 {\n                typography {\n                  font\n                  kerning\n                  letterCase\n                  size\n                  weight\n                }\n              }\n            }\n          }\n          userErrors {\n            field\n            message\n          }\n        }\n      }\n    ": {return: UpdateCheckoutBrandingMutation, variables: UpdateCheckoutBrandingMutationVariables},
 }
 type InputMaybe<T> = AdminTypes.InputMaybe<T>;
 export interface AdminQueries extends GeneratedQueryTypes {}
