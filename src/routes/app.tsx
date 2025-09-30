@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { handleShopifyAuth } from "~/integrations/shopify/auth/functions";
 import { APP_BRIDGE_UI_COMPONENTS_URL, APP_BRIDGE_URL } from "~/integrations/shopify/constants";
@@ -35,6 +35,12 @@ function App () {
     <>
       <AppBridge apiKey={shopifyApiKey} />
       <script src={APP_BRIDGE_UI_COMPONENTS_URL} />
+
+      <ui-nav-menu>
+        <Link to="/app/dashboard" rel="home">Dashboard</Link>
+        <Link to="/app/branding">Branding</Link>
+        <Link to="/app/stores">Stores</Link>
+      </ui-nav-menu>
 
       <Outlet />
     </>

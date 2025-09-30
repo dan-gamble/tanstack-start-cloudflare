@@ -15,25 +15,6 @@
 		"db:migrate": "wrangler d1 migrations apply --local DB",
 		"db:migrate-production": "wrangler d1 migrations apply --remote DB"
 	},
-	"devDependencies": {
-		"@cloudflare/vite-plugin": "^1.13.4",
-		"@graphql-codegen/cli": "^5.0.7",
-		"@graphql-codegen/plugin-helpers": "^5.1.1",
-		"@shopify/api-codegen-preset": "^1.1.8",
-		"@shopify/app-bridge-ui-types": "^0.3.2",
-		"@shopify/graphql-codegen": "^0.1.0",
-		"@tanstack/devtools-vite": "^0.3.3",
-		"@types/bun": "latest",
-		"@types/react": "^19.1.13",
-		"@types/react-dom": "^19.1.9",
-		"drizzle-kit": "^0.31.4",
-		"graphql-config": "^5.1.5",
-		"vite-tsconfig-paths": "^5.1.4",
-		"wrangler": "^4.40.0"
-	},
-	"peerDependencies": {
-		"typescript": "^5.9.2"
-	},
 	"dependencies": {
 		"@shopify/graphql-client": "^1.4.1",
 		"@tanstack/db": "^0.1.1",
@@ -56,5 +37,25 @@
 		"react-dom": "^19.1.1",
 		"vite": "^7.1.7",
 		"zod": "^4.1.11"
+	},
+	"devDependencies": {
+		"@cloudflare/vite-plugin": "^1.13.4",
+		"@graphql-codegen/cli": "^5.0.7",
+		"@graphql-codegen/plugin-helpers": "^5.1.1",
+		"@shopify/api-codegen-preset": "^1.1.8",
+		"@shopify/app-bridge-types": "^0.5.0",
+		"@shopify/app-bridge-ui-types": "^0.3.2",
+		"@shopify/graphql-codegen": "^0.1.0",
+		"@tanstack/devtools-vite": "^0.3.3",
+		"@types/bun": "latest",
+		"@types/react": "^19.1.13",
+		"@types/react-dom": "^19.1.9",
+		"drizzle-kit": "^0.31.4",
+		"graphql-config": "^5.1.5",
+		"vite-tsconfig-paths": "^5.1.4",
+		"wrangler": "^4.40.0"
+	},
+	"peerDependencies": {
+		"typescript": "^5.9.2"
 	}
 }

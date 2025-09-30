@@ -11,9 +11,15 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppStoresRouteImport } from './routes/app.stores'
 import { Route as AppDashboardRouteImport } from './routes/app.dashboard'
+import { Route as AppBranding2RouteImport } from './routes/app.branding-2'
+import { Route as AppBrandingRouteImport } from './routes/app.branding'
 import { Route as ApiStoresRouteImport } from './routes/api.stores'
+import { Route as AppBrandingIndexRouteImport } from './routes/app.branding.index'
 import { Route as ShopifyAuthSessionTokenBounceRouteImport } from './routes/shopify.auth.session-token-bounce'
+import { Route as AppBrandingTypographyHeadingsRouteImport } from './routes/app.branding.typography.headings'
+import { Route as AppBrandingColoursGlobalRouteImport } from './routes/app.branding.colours.global'
 
 const AppRoute = AppRouteImport.update({
   id: '/app',
@@ -25,9 +31,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppStoresRoute = AppStoresRouteImport.update({
+  id: '/stores',
+  path: '/stores',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppDashboardRoute = AppDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppBranding2Route = AppBranding2RouteImport.update({
+  id: '/branding-2',
+  path: '/branding-2',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppBrandingRoute = AppBrandingRouteImport.update({
+  id: '/branding',
+  path: '/branding',
   getParentRoute: () => AppRoute,
 } as any)
 const ApiStoresRoute = ApiStoresRouteImport.update({
@@ -35,34 +56,68 @@ const ApiStoresRoute = ApiStoresRouteImport.update({
   path: '/api/stores',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppBrandingIndexRoute = AppBrandingIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppBrandingRoute,
+} as any)
 const ShopifyAuthSessionTokenBounceRoute =
   ShopifyAuthSessionTokenBounceRouteImport.update({
     id: '/shopify/auth/session-token-bounce',
     path: '/shopify/auth/session-token-bounce',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AppBrandingTypographyHeadingsRoute =
+  AppBrandingTypographyHeadingsRouteImport.update({
+    id: '/typography/headings',
+    path: '/typography/headings',
+    getParentRoute: () => AppBrandingRoute,
+  } as any)
+const AppBrandingColoursGlobalRoute =
+  AppBrandingColoursGlobalRouteImport.update({
+    id: '/colours/global',
+    path: '/colours/global',
+    getParentRoute: () => AppBrandingRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/api/stores': typeof ApiStoresRoute
+  '/app/branding': typeof AppBrandingRouteWithChildren
+  '/app/branding-2': typeof AppBranding2Route
   '/app/dashboard': typeof AppDashboardRoute
+  '/app/stores': typeof AppStoresRoute
   '/shopify/auth/session-token-bounce': typeof ShopifyAuthSessionTokenBounceRoute
+  '/app/branding/': typeof AppBrandingIndexRoute
+  '/app/branding/colours/global': typeof AppBrandingColoursGlobalRoute
+  '/app/branding/typography/headings': typeof AppBrandingTypographyHeadingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/api/stores': typeof ApiStoresRoute
+  '/app/branding-2': typeof AppBranding2Route
   '/app/dashboard': typeof AppDashboardRoute
+  '/app/stores': typeof AppStoresRoute
   '/shopify/auth/session-token-bounce': typeof ShopifyAuthSessionTokenBounceRoute
+  '/app/branding': typeof AppBrandingIndexRoute
+  '/app/branding/colours/global': typeof AppBrandingColoursGlobalRoute
+  '/app/branding/typography/headings': typeof AppBrandingTypographyHeadingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/api/stores': typeof ApiStoresRoute
+  '/app/branding': typeof AppBrandingRouteWithChildren
+  '/app/branding-2': typeof AppBranding2Route
   '/app/dashboard': typeof AppDashboardRoute
+  '/app/stores': typeof AppStoresRoute
   '/shopify/auth/session-token-bounce': typeof ShopifyAuthSessionTokenBounceRoute
+  '/app/branding/': typeof AppBrandingIndexRoute
+  '/app/branding/colours/global': typeof AppBrandingColoursGlobalRoute
+  '/app/branding/typography/headings': typeof AppBrandingTypographyHeadingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -70,22 +125,39 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/api/stores'
+    | '/app/branding'
+    | '/app/branding-2'
     | '/app/dashboard'
+    | '/app/stores'
     | '/shopify/auth/session-token-bounce'
+    | '/app/branding/'
+    | '/app/branding/colours/global'
+    | '/app/branding/typography/headings'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/app'
     | '/api/stores'
+    | '/app/branding-2'
     | '/app/dashboard'
+    | '/app/stores'
     | '/shopify/auth/session-token-bounce'
+    | '/app/branding'
+    | '/app/branding/colours/global'
+    | '/app/branding/typography/headings'
   id:
     | '__root__'
     | '/'
     | '/app'
     | '/api/stores'
+    | '/app/branding'
+    | '/app/branding-2'
     | '/app/dashboard'
+    | '/app/stores'
     | '/shopify/auth/session-token-bounce'
+    | '/app/branding/'
+    | '/app/branding/colours/global'
+    | '/app/branding/typography/headings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -111,11 +183,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/stores': {
+      id: '/app/stores'
+      path: '/stores'
+      fullPath: '/app/stores'
+      preLoaderRoute: typeof AppStoresRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/dashboard': {
       id: '/app/dashboard'
       path: '/dashboard'
       fullPath: '/app/dashboard'
       preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/branding-2': {
+      id: '/app/branding-2'
+      path: '/branding-2'
+      fullPath: '/app/branding-2'
+      preLoaderRoute: typeof AppBranding2RouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/branding': {
+      id: '/app/branding'
+      path: '/branding'
+      fullPath: '/app/branding'
+      preLoaderRoute: typeof AppBrandingRouteImport
       parentRoute: typeof AppRoute
     }
     '/api/stores': {
@@ -125,6 +218,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiStoresRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/branding/': {
+      id: '/app/branding/'
+      path: '/'
+      fullPath: '/app/branding/'
+      preLoaderRoute: typeof AppBrandingIndexRouteImport
+      parentRoute: typeof AppBrandingRoute
+    }
     '/shopify/auth/session-token-bounce': {
       id: '/shopify/auth/session-token-bounce'
       path: '/shopify/auth/session-token-bounce'
@@ -132,15 +232,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopifyAuthSessionTokenBounceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/branding/typography/headings': {
+      id: '/app/branding/typography/headings'
+      path: '/typography/headings'
+      fullPath: '/app/branding/typography/headings'
+      preLoaderRoute: typeof AppBrandingTypographyHeadingsRouteImport
+      parentRoute: typeof AppBrandingRoute
+    }
+    '/app/branding/colours/global': {
+      id: '/app/branding/colours/global'
+      path: '/colours/global'
+      fullPath: '/app/branding/colours/global'
+      preLoaderRoute: typeof AppBrandingColoursGlobalRouteImport
+      parentRoute: typeof AppBrandingRoute
+    }
   }
 }
 
+interface AppBrandingRouteChildren {
+  AppBrandingIndexRoute: typeof AppBrandingIndexRoute
+  AppBrandingColoursGlobalRoute: typeof AppBrandingColoursGlobalRoute
+  AppBrandingTypographyHeadingsRoute: typeof AppBrandingTypographyHeadingsRoute
+}
+
+const AppBrandingRouteChildren: AppBrandingRouteChildren = {
+  AppBrandingIndexRoute: AppBrandingIndexRoute,
+  AppBrandingColoursGlobalRoute: AppBrandingColoursGlobalRoute,
+  AppBrandingTypographyHeadingsRoute: AppBrandingTypographyHeadingsRoute,
+}
+
+const AppBrandingRouteWithChildren = AppBrandingRoute._addFileChildren(
+  AppBrandingRouteChildren,
+)
+
 interface AppRouteChildren {
+  AppBrandingRoute: typeof AppBrandingRouteWithChildren
+  AppBranding2Route: typeof AppBranding2Route
   AppDashboardRoute: typeof AppDashboardRoute
+  AppStoresRoute: typeof AppStoresRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppBrandingRoute: AppBrandingRouteWithChildren,
+  AppBranding2Route: AppBranding2Route,
   AppDashboardRoute: AppDashboardRoute,
+  AppStoresRoute: AppStoresRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

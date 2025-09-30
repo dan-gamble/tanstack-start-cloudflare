@@ -10,6 +10,13 @@ import type { QueryClient } from "@tanstack/react-query";
 
 interface RouterContext {
   queryClient: QueryClient;
+  page?: {
+    breadcrumb?: {
+      label: string;
+      href: string;
+    }[];
+    title?: string;
+  }
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({

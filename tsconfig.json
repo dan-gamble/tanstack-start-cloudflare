@@ -5,6 +5,7 @@
     "types": [
       "./worker-configuration.d",
       "vite/client",
+      "@shopify/app-bridge-types",
       "@shopify/app-bridge-ui-types"
     ],
     "target": "ES2022",
