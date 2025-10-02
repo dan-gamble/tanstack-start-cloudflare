@@ -1,9 +1,13 @@
 import { z } from "zod";
 import {
 	CheckoutBrandingBackgroundStyle,
+	CheckoutBrandingBorder,
+	CheckoutBrandingColorSelection,
 	CheckoutBrandingCornerRadius,
+	CheckoutBrandingLabelPosition,
 	CheckoutBrandingSimpleBorder,
 	CheckoutBrandingSpacing,
+	CheckoutBrandingSpacingKeyword,
 	CheckoutBrandingTypographyFont,
 	CheckoutBrandingTypographyKerning,
 	CheckoutBrandingTypographyLetterCase,
@@ -11,7 +15,14 @@ import {
 	CheckoutBrandingTypographyWeight,
 } from "~/integrations/shopify/types/admin.types.ts";
 
-export const TypographySchema = z.object({
+export const BrandingColorSelectionSchema = z.enum(CheckoutBrandingColorSelection);
+export const BrandingCornerRadiusSchema = z.enum(CheckoutBrandingCornerRadius);
+export const BrandingLabelPositionSchema = z.enum(CheckoutBrandingLabelPosition);
+export const BrandingSimpleBorderSchema = z.enum(CheckoutBrandingSimpleBorder);
+export const BrandingSpacingKeywordSchema = z.enum(CheckoutBrandingSpacingKeyword);
+export const BrandingSpacingSchema = z.enum(CheckoutBrandingSpacing);
+
+export const BrandingTypographySchema = z.object({
 	font: z.enum(CheckoutBrandingTypographyFont).nullish(),
 	kerning: z.enum(CheckoutBrandingTypographyKerning).nullish(),
 	letterCase: z.enum(CheckoutBrandingTypographyLetterCase).nullish(),
@@ -19,38 +30,70 @@ export const TypographySchema = z.object({
 	weight: z.enum(CheckoutBrandingTypographyWeight).nullish(),
 });
 
-export const ButtonSchema = z.object({
+export const BrandingButtonSchema = z.object({
 	background: z.enum(CheckoutBrandingBackgroundStyle).nullish(),
-	blockPadding: z.enum(CheckoutBrandingSpacing).nullish(),
-	border: z.enum(CheckoutBrandingSimpleBorder).nullish(),
-	cornerRadius: z.enum(CheckoutBrandingCornerRadius).nullish(),
-	inlinePadding: z.enum(CheckoutBrandingSpacing).nullish(),
-	typography: TypographySchema.nullish(),
+	blockPadding: BrandingSpacingSchema.nullish(),
+	border: BrandingSimpleBorderSchema.nullish(),
+	cornerRadius: BrandingCornerRadiusSchema.nullish(),
+	inlinePadding: BrandingSpacingSchema.nullish(),
+	typography: BrandingTypographySchema.nullish(),
 });
 
-export const CheckoutBrandingCustomizationsSchema = z.object({
+export const BrandingCustomizationsSchema = z.object({
+	checkbox: z
+		.object({
+			cornerRadius: BrandingCornerRadiusSchema.nullish(),
+		})
+		.nullish(),
+	choiceList: z
+		.object({
+			group: z.object({
+				spacing: BrandingSpacingKeywordSchema.nullish(),
+			}),
+		})
+		.nullish(),
+	control: z
+		.object({
+			border: BrandingSimpleBorderSchema.nullish(),
+			color: BrandingColorSelectionSchema.nullish(),
+			cornerRadius: BrandingCornerRadiusSchema.nullish(),
+			labelPosition: BrandingLabelPositionSchema.nullish(),
+		})
+		.nullish(),
 	headingLevel1: z
 		.object({
-			typography: TypographySchema.nullish(),
+			typography: BrandingTypographySchema.nullish(),
 		})
 		.nullish(),
 	headingLevel2: z
 		.object({
-			typography: TypographySchema.nullish(),
+			typography: BrandingTypographySchema.nullish(),
 		})
 		.nullish(),
 	headingLevel3: z
 		.object({
-			typography: TypographySchema.nullish(),
+			typography: BrandingTypographySchema.nullish(),
 		})
 		.nullish(),
-	primaryButton: ButtonSchema.nullish(),
-	secondaryButton: ButtonSchema.nullish(),
+	primaryButton: BrandingButtonSchema.nullish(),
+	secondaryButton: BrandingButtonSchema.nullish(),
+	select: z
+		.object({
+			border: z.enum(CheckoutBrandingBorder).nullish(),
+			typography: BrandingTypographySchema.nullish(),
+		})
+		.nullish(),
+	textField: z
+		.object({
+			border: z.enum(CheckoutBrandingBorder).nullish(),
+			typography: BrandingTypographySchema.nullish(),
+		})
+		.nullish(),
 });
 
 export const CheckoutBrandingDesignSystemSchema = z.object({});
 
 export const CheckoutBrandingSchema = z.object({
-	customizations: CheckoutBrandingCustomizationsSchema.nullish(),
+	customizations: BrandingCustomizationsSchema.nullish(),
 	designSystem: CheckoutBrandingDesignSystemSchema.nullish(),
 });

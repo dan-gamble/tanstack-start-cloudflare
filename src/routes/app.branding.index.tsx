@@ -17,9 +17,9 @@ function RouteComponent() {
 
 			<BrandingLink label="Buttons" to="/app/branding/call-to-actions/buttons" />
 
-			{/*<BrandingHeading label="Form controls" />*/}
+			<BrandingHeading label="Form controls" />
 
-			{/*<BrandingLink label="Checkboxes" />*/}
+			<BrandingLink label="Checkboxes" to="/app/branding/form/checkboxes" />
 			{/*<BrandingLink label="Choice lists" />*/}
 			{/*<BrandingLink label="Controls" />*/}
 			{/*<BrandingLink label="Dropdowns" />*/}

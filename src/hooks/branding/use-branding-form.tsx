@@ -52,11 +52,19 @@ export function useBrandingForm<TFormData>(schema: z.ZodType<TFormData, TFormDat
 	});
 
 	const FormWrapper = ({ children }: PropsWithChildren) => (
-		<form.AppForm>
-			<form.SaveBar />
+		<form
+			onSubmit={async (e) => {
+				e.preventDefault();
 
-			{children}
-		</form.AppForm>
+				await form.handleSubmit();
+			}}
+		>
+			<form.AppForm>
+				<form.SaveBar />
+
+				{children}
+			</form.AppForm>
+		</form>
 	);
 
 	return {

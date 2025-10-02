@@ -33,34 +33,43 @@ export const fetchCheckoutBranding = createServerFn({ method: "POST" })
 	.handler(async ({ context, data }) => {
 		const response = await context.client.request(
 			`#graphql
+			fragment TypographyFragment on CheckoutBrandingTypographyStyle {
+				font
+				kerning
+				letterCase
+				size
+				weight
+			}
       query CheckoutBranding ($checkoutProfileId: ID!) {
         checkoutBranding(checkoutProfileId: $checkoutProfileId) {
           customizations {
+          	checkbox {
+		          cornerRadius
+		        }
+						choiceList {
+							group {
+								spacing
+							}
+						}
+						control {
+							border
+							color
+							cornerRadius
+							labelPosition
+						}
             headingLevel1 {
               typography {
-                font
-                kerning
-                letterCase
-                size
-                weight
+                      		...TypographyFragment
               }
             }
             headingLevel2 {
               typography {
-                font
-                kerning
-                letterCase
-                size
-                weight
+                ...TypographyFragment
               }
             }
             headingLevel3 {
               typography {
-                font
-                kerning
-                letterCase
-                size
-                weight
+                      		...TypographyFragment
               }
             }
             primaryButton {
@@ -70,11 +79,7 @@ export const fetchCheckoutBranding = createServerFn({ method: "POST" })
               cornerRadius
               inlinePadding
               typography {
-	              font
-	              kerning
-	              letterCase
-	              size
-	              weight
+								...TypographyFragment
               }
             }
             secondaryButton {
@@ -83,14 +88,22 @@ export const fetchCheckoutBranding = createServerFn({ method: "POST" })
               border
               cornerRadius
               inlinePadding
-              typography {
-	              font
-	              kerning
-	              letterCase
-	              size
-	              weight
-              }
+							typography {
+								...TypographyFragment
+							}
             }
+						select {
+							border
+							typography {
+								...TypographyFragment
+							}
+						}
+						textField {
+							border
+							typography {
+								...TypographyFragment
+							}
+						}
           }
         }
       }
@@ -115,74 +128,88 @@ export const updateCheckoutBranding = createServerFn({ method: "POST" })
 
 		const response = await context.client.request(
 			`#graphql
-    mutation UpdateCheckoutBranding($checkoutProfileId: ID!, $input: CheckoutBrandingInput!) {
-      checkoutBrandingUpsert(checkoutProfileId: $checkoutProfileId, checkoutBrandingInput: $input) {
-        checkoutBranding {
-          customizations {
-            headingLevel1 {
-              typography {
-                font
-                kerning
-                letterCase
-                size
-                weight
-              }
-            }
-            headingLevel2 {
-              typography {
-                font
-                kerning
-                letterCase
-                size
-                weight
-              }
-            }
-            headingLevel3 {
-              typography {
-                font
-                kerning
-                letterCase
-                size
-                weight
-              }
-            }
-            primaryButton {
-            	background
-             	blockPadding
-              border
-              cornerRadius
-              inlinePadding
-              typography {
-	              font
-	              kerning
-	              letterCase
-	              size
-	              weight
-              }
-            }
-            secondaryButton {
-            	background
-             	blockPadding
-              border
-              cornerRadius
-              inlinePadding
-              typography {
-	              font
-	              kerning
-	              letterCase
-	              size
-	              weight
-              }
-            }
-          }
-        }
-        userErrors {
-          field
-          message
-        }
-      }
-    }
-    `,
+				fragment TypographyFragment on CheckoutBrandingTypographyStyle {
+					font
+					kerning
+					letterCase
+					size
+					weight
+				}
+
+		    mutation UpdateCheckoutBranding($checkoutProfileId: ID!, $input: CheckoutBrandingInput!) {
+		      checkoutBrandingUpsert(checkoutProfileId: $checkoutProfileId, checkoutBrandingInput: $input) {
+		        checkoutBranding {
+		          customizations {
+		         		checkbox {
+				          cornerRadius
+				        }
+								choiceList {
+									group {
+										spacing
+									}
+								}
+								control {
+									border
+									color
+									cornerRadius
+									labelPosition
+								}
+		            headingLevel1 {
+		              typography {
+                		...TypographyFragment
+		              }
+		            }
+		            headingLevel2 {
+		              typography {
+		                ...TypographyFragment
+		              }
+		            }
+		            headingLevel3 {
+		              typography {
+                		...TypographyFragment
+		              }
+		            }
+		            primaryButton {
+		            	background
+		             	blockPadding
+		              border
+		              cornerRadius
+		              inlinePadding
+		              typography {
+										...TypographyFragment
+		              }
+		            }
+		            secondaryButton {
+		            	background
+		             	blockPadding
+		              border
+		              cornerRadius
+		              inlinePadding
+									typography {
+										...TypographyFragment
+									}
+		            }
+								select {
+									border
+									typography {
+										...TypographyFragment
+									}
+								}
+								textField {
+									border
+									typography {
+										...TypographyFragment
+									}
+								}
+		          }
+		        }
+		        userErrors {
+		          field
+		          message
+		        }
+		      }
+		    }
+			`,
 			{
 				variables: {
 					// TODO

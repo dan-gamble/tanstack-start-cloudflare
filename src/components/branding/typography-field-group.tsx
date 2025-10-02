@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { TypographySchema } from "~/components/branding/schema.ts";
+import { BrandingTypographySchema } from "~/components/branding/schema.ts";
 import { withFieldGroup } from "~/form/form.tsx";
 import {
 	CheckoutBrandingTypographyFont,
@@ -10,7 +10,7 @@ import {
 } from "~/integrations/shopify/types/admin.types.ts";
 import { snakeToSentenceCase } from "~/utils/string.ts";
 
-const defaultValues: z.infer<typeof TypographySchema> = {};
+const defaultValues: z.infer<typeof BrandingTypographySchema> = {};
 
 export const TypographyFieldGroup = withFieldGroup({
 	defaultValues,

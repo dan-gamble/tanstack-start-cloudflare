@@ -1,11 +1,11 @@
 import { z } from "zod";
-import { ButtonSchema } from "~/components/branding/schema.ts";
+import { BrandingButtonSchema } from "~/components/branding/schema.ts";
 import { withFieldGroup } from "~/form/form.tsx";
 import { useBrandingOptions } from "~/hooks/use-branding-options";
 import { CheckoutBrandingBackgroundStyle } from "~/integrations/shopify/types/admin.types.ts";
 import { TypographyFieldGroup } from "./typography-field-group";
 
-const defaultValues: z.infer<typeof ButtonSchema> = {};
+const defaultValues: z.infer<typeof BrandingButtonSchema> = {};
 
 export const ButtonFieldGroup = withFieldGroup({
 	defaultValues,
