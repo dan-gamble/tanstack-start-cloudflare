@@ -19,6 +19,7 @@ import { Route as ApiStoresRouteImport } from './routes/api.stores'
 import { Route as AppBrandingIndexRouteImport } from './routes/app.branding.index'
 import { Route as ShopifyAuthSessionTokenBounceRouteImport } from './routes/shopify.auth.session-token-bounce'
 import { Route as AppBrandingTypographyHeadingsRouteImport } from './routes/app.branding.typography.headings'
+import { Route as AppBrandingFormChoiceListsRouteImport } from './routes/app.branding.form.choice-lists'
 import { Route as AppBrandingFormCheckboxesRouteImport } from './routes/app.branding.form.checkboxes'
 import { Route as AppBrandingColoursGlobalRouteImport } from './routes/app.branding.colours.global'
 import { Route as AppBrandingCallToActionsButtonsRouteImport } from './routes/app.branding.call-to-actions.buttons'
@@ -75,6 +76,12 @@ const AppBrandingTypographyHeadingsRoute =
     path: '/typography/headings',
     getParentRoute: () => AppBrandingRoute,
   } as any)
+const AppBrandingFormChoiceListsRoute =
+  AppBrandingFormChoiceListsRouteImport.update({
+    id: '/form/choice-lists',
+    path: '/form/choice-lists',
+    getParentRoute: () => AppBrandingRoute,
+  } as any)
 const AppBrandingFormCheckboxesRoute =
   AppBrandingFormCheckboxesRouteImport.update({
     id: '/form/checkboxes',
@@ -107,6 +114,7 @@ export interface FileRoutesByFullPath {
   '/app/branding/call-to-actions/buttons': typeof AppBrandingCallToActionsButtonsRoute
   '/app/branding/colours/global': typeof AppBrandingColoursGlobalRoute
   '/app/branding/form/checkboxes': typeof AppBrandingFormCheckboxesRoute
+  '/app/branding/form/choice-lists': typeof AppBrandingFormChoiceListsRoute
   '/app/branding/typography/headings': typeof AppBrandingTypographyHeadingsRoute
 }
 export interface FileRoutesByTo {
@@ -121,6 +129,7 @@ export interface FileRoutesByTo {
   '/app/branding/call-to-actions/buttons': typeof AppBrandingCallToActionsButtonsRoute
   '/app/branding/colours/global': typeof AppBrandingColoursGlobalRoute
   '/app/branding/form/checkboxes': typeof AppBrandingFormCheckboxesRoute
+  '/app/branding/form/choice-lists': typeof AppBrandingFormChoiceListsRoute
   '/app/branding/typography/headings': typeof AppBrandingTypographyHeadingsRoute
 }
 export interface FileRoutesById {
@@ -137,6 +146,7 @@ export interface FileRoutesById {
   '/app/branding/call-to-actions/buttons': typeof AppBrandingCallToActionsButtonsRoute
   '/app/branding/colours/global': typeof AppBrandingColoursGlobalRoute
   '/app/branding/form/checkboxes': typeof AppBrandingFormCheckboxesRoute
+  '/app/branding/form/choice-lists': typeof AppBrandingFormChoiceListsRoute
   '/app/branding/typography/headings': typeof AppBrandingTypographyHeadingsRoute
 }
 export interface FileRouteTypes {
@@ -154,6 +164,7 @@ export interface FileRouteTypes {
     | '/app/branding/call-to-actions/buttons'
     | '/app/branding/colours/global'
     | '/app/branding/form/checkboxes'
+    | '/app/branding/form/choice-lists'
     | '/app/branding/typography/headings'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -168,6 +179,7 @@ export interface FileRouteTypes {
     | '/app/branding/call-to-actions/buttons'
     | '/app/branding/colours/global'
     | '/app/branding/form/checkboxes'
+    | '/app/branding/form/choice-lists'
     | '/app/branding/typography/headings'
   id:
     | '__root__'
@@ -183,6 +195,7 @@ export interface FileRouteTypes {
     | '/app/branding/call-to-actions/buttons'
     | '/app/branding/colours/global'
     | '/app/branding/form/checkboxes'
+    | '/app/branding/form/choice-lists'
     | '/app/branding/typography/headings'
   fileRoutesById: FileRoutesById
 }
@@ -265,6 +278,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppBrandingTypographyHeadingsRouteImport
       parentRoute: typeof AppBrandingRoute
     }
+    '/app/branding/form/choice-lists': {
+      id: '/app/branding/form/choice-lists'
+      path: '/form/choice-lists'
+      fullPath: '/app/branding/form/choice-lists'
+      preLoaderRoute: typeof AppBrandingFormChoiceListsRouteImport
+      parentRoute: typeof AppBrandingRoute
+    }
     '/app/branding/form/checkboxes': {
       id: '/app/branding/form/checkboxes'
       path: '/form/checkboxes'
@@ -294,6 +314,7 @@ interface AppBrandingRouteChildren {
   AppBrandingCallToActionsButtonsRoute: typeof AppBrandingCallToActionsButtonsRoute
   AppBrandingColoursGlobalRoute: typeof AppBrandingColoursGlobalRoute
   AppBrandingFormCheckboxesRoute: typeof AppBrandingFormCheckboxesRoute
+  AppBrandingFormChoiceListsRoute: typeof AppBrandingFormChoiceListsRoute
   AppBrandingTypographyHeadingsRoute: typeof AppBrandingTypographyHeadingsRoute
 }
 
@@ -302,6 +323,7 @@ const AppBrandingRouteChildren: AppBrandingRouteChildren = {
   AppBrandingCallToActionsButtonsRoute: AppBrandingCallToActionsButtonsRoute,
   AppBrandingColoursGlobalRoute: AppBrandingColoursGlobalRoute,
   AppBrandingFormCheckboxesRoute: AppBrandingFormCheckboxesRoute,
+  AppBrandingFormChoiceListsRoute: AppBrandingFormChoiceListsRoute,
   AppBrandingTypographyHeadingsRoute: AppBrandingTypographyHeadingsRoute,
 }
 

@@ -2,6 +2,7 @@ import {
 	CheckoutBrandingCornerRadius,
 	CheckoutBrandingSimpleBorder,
 	CheckoutBrandingSpacing,
+	CheckoutBrandingSpacingKeyword,
 } from "~/integrations/shopify/types/admin.types";
 import { snakeToSentenceCase } from "~/utils/string";
 
@@ -75,9 +76,70 @@ export function useBrandingOptions() {
 		},
 	];
 
+	const spacingKeywordOptions: Option[] = [
+		blankLabel,
+		{
+			label: snakeToSentenceCase(CheckoutBrandingSpacingKeyword.None),
+			value: CheckoutBrandingSpacingKeyword.None,
+		},
+		{
+			label: snakeToSentenceCase(CheckoutBrandingSpacingKeyword.Small),
+			value: CheckoutBrandingSpacingKeyword.Small,
+		},
+		{
+			label: snakeToSentenceCase(CheckoutBrandingSpacingKeyword.Small_100),
+			value: CheckoutBrandingSpacingKeyword.Small_100,
+		},
+		{
+			label: snakeToSentenceCase(CheckoutBrandingSpacingKeyword.Small_200),
+			value: CheckoutBrandingSpacingKeyword.Small_200,
+		},
+		{
+			label: snakeToSentenceCase(CheckoutBrandingSpacingKeyword.Small_300),
+			value: CheckoutBrandingSpacingKeyword.Small_300,
+		},
+		{
+			label: snakeToSentenceCase(CheckoutBrandingSpacingKeyword.Small_400),
+			value: CheckoutBrandingSpacingKeyword.Small_400,
+		},
+		{
+			label: snakeToSentenceCase(CheckoutBrandingSpacingKeyword.Small_500),
+			value: CheckoutBrandingSpacingKeyword.Small_500,
+		},
+		{
+			label: snakeToSentenceCase(CheckoutBrandingSpacingKeyword.Base),
+			value: CheckoutBrandingSpacingKeyword.Base,
+		},
+		{
+			label: snakeToSentenceCase(CheckoutBrandingSpacingKeyword.Large),
+			value: CheckoutBrandingSpacingKeyword.Large,
+		},
+		{
+			label: snakeToSentenceCase(CheckoutBrandingSpacingKeyword.Large_100),
+			value: CheckoutBrandingSpacingKeyword.Large_100,
+		},
+		{
+			label: snakeToSentenceCase(CheckoutBrandingSpacingKeyword.Large_200),
+			value: CheckoutBrandingSpacingKeyword.Large_200,
+		},
+		{
+			label: snakeToSentenceCase(CheckoutBrandingSpacingKeyword.Large_300),
+			value: CheckoutBrandingSpacingKeyword.Large_300,
+		},
+		{
+			label: snakeToSentenceCase(CheckoutBrandingSpacingKeyword.Large_400),
+			value: CheckoutBrandingSpacingKeyword.Large_400,
+		},
+		{
+			label: snakeToSentenceCase(CheckoutBrandingSpacingKeyword.Large_500),
+			value: CheckoutBrandingSpacingKeyword.Large_500,
+		},
+	];
+
 	return {
 		borderOptions,
 		cornerRadiusOptions,
 		spacingOptions,
+		spacingKeywordOptions,
 	};
 }
