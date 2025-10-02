@@ -1,35 +1,70 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { composeGid, parseGid } from "@shopify/admin-graphql-api-utilities";
+import { createFileRoute, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
+import { z } from "zod";
+import { BrandingProfileSelector } from "~/components/branding/profile-selector";
 import { Page } from "~/components/page";
+import { getCheckoutProfiles, getCurrentCheckoutBranding } from "~/resources/checkout-branding/hooks.ts";
+import {
+	CheckoutBrandingQueryOptions,
+	CheckoutProfilesQueryOptions,
+} from "~/resources/checkout-branding/query-options.ts";
 
-export const Route = createFileRoute('/app/branding')({
-  component: RouteComponent,
-  beforeLoad: () => {
-    return {
-      page: {
-        breadcrumb: [],
-        title: "Branding"
-      }
-    }
-  }
-})
+const AppBrandingSearchSchema = z.object({
+	profile: z.number().catch(NaN).optional(),
+});
+
+export const Route = createFileRoute("/app/branding")({
+	validateSearch: AppBrandingSearchSchema,
+	component: RouteComponent,
+	beforeLoad: () => {
+		return {
+			page: {
+				breadcrumb: [],
+				title: "Branding",
+			},
+		};
+	},
+	loaderDeps: ({ search: { profile } }) => ({ profile }),
+	loader: async ({ context, deps }) => {
+		const checkoutProfiles = await context.queryClient.ensureQueryData(CheckoutProfilesQueryOptions());
+
+		const profile = deps.profile;
+
+		const currentProfile =
+			typeof profile === "undefined" || Number.isNaN(profile)
+				? checkoutProfiles.find((p) => p.isPublished)
+				: checkoutProfiles.find((p) => p.id === composeGid("CheckoutProfile", profile.toString()));
+
+		if (typeof currentProfile === "undefined") throw new Error("Not found profile");
+
+		await context.queryClient.ensureQueryData(
+			CheckoutBrandingQueryOptions({
+				checkoutProfileId: Number(parseGid(currentProfile.id)),
+			}),
+		);
+
+		return {
+			currentProfile,
+		};
+	},
+});
 
 function RouteComponent() {
-  return (
-    <Page>
-      <s-button type="button" slot="secondary-actions">Preview</s-button>
+	return (
+		<Page>
+			<s-button type="button" slot="secondary-actions">
+				Preview
+			</s-button>
 
-      <Outlet />
+			<Outlet />
 
-      <s-section slot="aside" heading="">
-        <s-select label="Checkout profile">
-          <s-option value="1">Profile 1</s-option>
-          <s-option value="2">Profile 2</s-option>
-        </s-select>
-      </s-section>
+			<s-section slot="aside" heading="">
+				<BrandingProfileSelector />
+			</s-section>
 
-      <s-section slot="aside" heading="More">
-        More
-      </s-section>
-    </Page>
-  )
+			<s-section slot="aside" heading="More">
+				More
+			</s-section>
+		</Page>
+	);
 }

@@ -2,99 +2,99 @@ import { createFileRoute, createLink, type LinkComponent } from "@tanstack/react
 import * as React from "react";
 
 export const Route = createFileRoute("/app/branding/")({
-  component: RouteComponent,
+	component: RouteComponent,
 });
 
-function RouteComponent () {
-  return (
-    <s-section heading="" padding="none">
-      <BrandingHeading label="Colours" />
+function RouteComponent() {
+	return (
+		<s-section heading="" padding="none">
+			<BrandingHeading label="Colours" />
 
-      <BrandingLink label="Global" to="/app/branding/colours/global" />
-      {/*<BrandingLink label="Schemes" />*/}
+			<BrandingLink label="Global" to="/app/branding/colours/global" />
+			{/*<BrandingLink label="Schemes" />*/}
 
-      {/*<BrandingHeading label="Call to actions" />*/}
+			{/*<BrandingHeading label="Call to actions" />*/}
 
-      {/*<BrandingLink label="Buttons" />*/}
+			{/*<BrandingLink label="Buttons" />*/}
 
-      {/*<BrandingHeading label="Form controls" />*/}
+			{/*<BrandingHeading label="Form controls" />*/}
 
-      {/*<BrandingLink label="Checkboxes" />*/}
-      {/*<BrandingLink label="Choice lists" />*/}
-      {/*<BrandingLink label="Controls" />*/}
-      {/*<BrandingLink label="Dropdowns" />*/}
-      {/*<BrandingLink label="Text fields" />*/}
+			{/*<BrandingLink label="Checkboxes" />*/}
+			{/*<BrandingLink label="Choice lists" />*/}
+			{/*<BrandingLink label="Controls" />*/}
+			{/*<BrandingLink label="Dropdowns" />*/}
+			{/*<BrandingLink label="Text fields" />*/}
 
-      {/*<BrandingHeading label="Layout" />*/}
+			{/*<BrandingHeading label="Layout" />*/}
 
-      {/*<BrandingLink label="Express checkout" />*/}
-      {/*<BrandingLink label="Footer" />*/}
-      {/*<BrandingLink label="Global" />*/}
-      {/*<BrandingLink label="Header" />*/}
-      {/*<BrandingLink label="Main" />*/}
-      {/*<BrandingLink label="Order summary" />*/}
+			{/*<BrandingLink label="Express checkout" />*/}
+			{/*<BrandingLink label="Footer" />*/}
+			{/*<BrandingLink label="Global" />*/}
+			{/*<BrandingLink label="Header" />*/}
+			{/*<BrandingLink label="Main" />*/}
+			{/*<BrandingLink label="Order summary" />*/}
 
-      <BrandingHeading label="Typography" />
+			<BrandingHeading label="Typography" />
 
-      {/*<BrandingLink label="Fonts" />*/}
-      {/*<BrandingLink label="Global" />*/}
-      <BrandingLink label="Headings" to="/app/branding/typography/headings" />
+			{/*<BrandingLink label="Fonts" />*/}
+			{/*<BrandingLink label="Global" />*/}
+			<BrandingLink label="Headings" to="/app/branding/typography/headings" />
 
-      {/*<BrandingHeading label="Other" />*/}
+			{/*<BrandingHeading label="Other" />*/}
 
-      {/*<BrandingLink label="Buyer journey" />*/}
-      {/*<BrandingLink label="Cart" />*/}
-      {/*<BrandingLink label="Dividers" />*/}
-      {/*<BrandingLink label="Favicon" />*/}
-      {/*<BrandingLink label="Product thumbnails" />*/}
-    </s-section>
-  );
+			{/*<BrandingLink label="Buyer journey" />*/}
+			{/*<BrandingLink label="Cart" />*/}
+			{/*<BrandingLink label="Dividers" />*/}
+			{/*<BrandingLink label="Favicon" />*/}
+			{/*<BrandingLink label="Product thumbnails" />*/}
+		</s-section>
+	);
 }
 
 type BrandingHeadingProps = {
-  label: string;
-}
+	label: string;
+};
 
-function BrandingHeading ({ label }: BrandingHeadingProps) {
-  return (
-    <s-box padding="small base" background="subdued" borderWidth="none none base none">
-      <s-heading>{label}</s-heading>
-    </s-box>
-  );
+function BrandingHeading({ label }: BrandingHeadingProps) {
+	return (
+		<s-box padding="small base" background="subdued" borderWidth="none none base none">
+			<s-heading>{label}</s-heading>
+		</s-box>
+	);
 }
 
 type BrandingLinkProps = JSX.IntrinsicElements["s-clickable"] & {
-  label: string;
-  hideBorder?: boolean;
-}
+	label: string;
+	hideBorder?: boolean;
+};
 
 const BasicLinkComponent = React.forwardRef<JSX.IntrinsicElements["s-clickable"], BrandingLinkProps>(
-  ({ label, hideBorder, ...props }, ref) => {
-    return (
-      <s-clickable
-        inlineSize="100%"
-        padding="base"
-        type="button"
-        borderWidth={hideBorder ? "none" : "none none base none"}
-        /* @ts-ignore */
-        ref={ref}
-        {...props}
-      >
-        <s-stack direction="inline" justifyContent="space-between">
-          <s-text>{label}</s-text>
+	({ label, hideBorder, ...props }, ref) => {
+		return (
+			<s-clickable
+				inlineSize="100%"
+				padding="base"
+				type="button"
+				borderWidth={hideBorder ? "none" : "none none base none"}
+				/* @ts-ignore */
+				ref={ref}
+				{...props}
+			>
+				<s-stack direction="inline" justifyContent="space-between">
+					<s-text>{label}</s-text>
 
-          <s-icon type="chevron-right" />
-        </s-stack>
-      </s-clickable>
-    );
-  },
+					<s-icon type="chevron-right" />
+				</s-stack>
+			</s-clickable>
+		);
+	},
 );
 
 const BrandingLinkComponent = createLink(BasicLinkComponent);
 
-const BrandingLink: LinkComponent<typeof BrandingLinkComponent> = props => {
-  return <BrandingLinkComponent preload="intent" {...props} />
-}
+const BrandingLink: LinkComponent<typeof BrandingLinkComponent> = (props) => {
+	return <BrandingLinkComponent preload="intent" search={(prev) => prev} {...props} />;
+};
 
 // function BrandingLink ({ label, hideBorder = false }: BrandingLinkProps) {
 //   return (

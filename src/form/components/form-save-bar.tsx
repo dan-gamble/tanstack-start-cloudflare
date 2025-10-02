@@ -20,6 +20,7 @@ export default function FormSaveBar () {
   }, [formIsTrulyDirty, id]);
 
   return (
+    // @ts-ignore
     <ui-save-bar id={id}>
       <button
         type="submit"
@@ -33,6 +34,7 @@ export default function FormSaveBar () {
         onClick={() => form.reset(undefined, { keepDefaultValues: true })}
         disabled={!formIsTrulyDirty}
       />
+      {/* @ts-ignore */}
     </ui-save-bar>
   )
 };

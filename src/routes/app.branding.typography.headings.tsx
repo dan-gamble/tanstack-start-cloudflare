@@ -1,78 +1,103 @@
+import { parseGid } from "@shopify/admin-graphql-api-utilities";
 import { revalidateLogic, useStore } from "@tanstack/react-form";
-import { createFileRoute } from '@tanstack/react-router'
+import { useQueryClient } from "@tanstack/react-query";
+import { createFileRoute, useLoaderData } from "@tanstack/react-router";
 import { z } from "zod";
 import { HeadingFieldGroup } from "~/components/branding/heading-field-group.tsx";
 import { CheckoutBrandingCustomizationsSchema } from "~/components/branding/schema.ts";
 import { useAppForm } from "~/form/form.tsx";
-import { updateCheckoutBranding } from "~/integrations/shopify/functions.ts";
+import { useGetCurrentSelectedProfileId } from "~/hooks/branding/use-get-current-profile-id";
 
-export const Route = createFileRoute('/app/branding/typography/headings')({
-  component: RouteComponent,
-  beforeLoad: () => {
-    return {
-      page: {
-        breadcrumb: [
-          {
-            label: "Branding",
-            href: "/app/branding",
-          },
-        ],
-        title: "Headings",
-      },
-    };
-  }
-})
+import { updateCheckoutBranding } from "~/resources/checkout-branding/functions.ts";
+import { getCurrentCheckoutBranding } from "~/resources/checkout-branding/hooks.ts";
+import { CheckoutBrandingQueryOptions } from "~/resources/checkout-branding/query-options";
+
+export const Route = createFileRoute("/app/branding/typography/headings")({
+	component: RouteComponent,
+	beforeLoad: () => {
+		return {
+			page: {
+				breadcrumb: [
+					{
+						label: "Branding",
+						href: "/app/branding",
+					},
+				],
+				title: "Headings",
+			},
+		};
+	},
+});
 
 const Schema = CheckoutBrandingCustomizationsSchema.pick({
-  headingLevel1: true,
-  headingLevel2: true,
-  headingLevel3: true,
-})
+	headingLevel1: true,
+	headingLevel2: true,
+	headingLevel3: true,
+});
 
 function RouteComponent() {
-  const form = useAppForm({
-    defaultValues: {} as z.infer<typeof Schema>,
-    validators: {
-      onDynamic: Schema,
-    },
-    validationLogic: revalidateLogic({
-      mode: "submit",
-      modeAfterSubmission: "change",
-    }),
-    onSubmit: async ({ value }) => {
-      console.log({ value });
+	const queryClient = useQueryClient();
+	const currentProfileId = useGetCurrentSelectedProfileId();
 
-      await updateCheckoutBranding({
-        data: {
-          customizations: value,
-        }
-      })
-    }
-  })
+	const { data: currentCheckoutBranding } = getCurrentCheckoutBranding({
+		checkoutProfileId: currentProfileId.toNumber(),
+	});
 
-  const state = useStore(form.store, s => s)
+	const form = useAppForm({
+		defaultValues: currentCheckoutBranding.customizations as z.infer<typeof Schema>,
+		validators: {
+			onDynamic: Schema,
+		},
+		validationLogic: revalidateLogic({
+			mode: "submit",
+			modeAfterSubmission: "change",
+		}),
+		onSubmit: async ({ value }) => {
+			const something = await updateCheckoutBranding({
+				data: {
+					customizations: value,
+				},
+			});
 
-  return (
-    <form onSubmit={async e => {
-      e.preventDefault()
+			queryClient.setQueryData(
+				CheckoutBrandingQueryOptions({
+					checkoutProfileId: currentProfileId.toNumber(),
+				}).queryKey,
+				(old) => ({
+					...old,
+					customizations: something.customizations,
+				}),
+			);
 
-      await form.handleSubmit()
-    }}>
-      <form.AppForm>
-        <form.SaveBar />
+			form.reset(form.state.values);
+		},
+	});
 
-        <s-stack direction="block" gap="base">
-          <HeadingFieldGroup form={form} fields="headingLevel1.typography" heading="Level 1" />
-          <HeadingFieldGroup form={form} fields="headingLevel2.typography" heading="Level 2" />
-          <HeadingFieldGroup form={form} fields="headingLevel3.typography" heading="Level 3" />
+	const state = useStore(form.store, (s) => s);
 
-          <pre>
-            <code>
-              {JSON.stringify(state.values, null, 2)}
-            </code>
-          </pre>
-        </s-stack>
-      </form.AppForm>
-    </form>
-  )
+	return (
+		<form
+			onSubmit={async (e) => {
+				e.preventDefault();
+
+				await form.handleSubmit();
+			}}
+		>
+			<form.AppForm>
+				<form.SaveBar />
+
+				<s-stack direction="block" gap="base">
+					<HeadingFieldGroup form={form} fields="headingLevel1.typography" heading="Level 1" />
+					<HeadingFieldGroup form={form} fields="headingLevel2.typography" heading="Level 2" />
+					<HeadingFieldGroup form={form} fields="headingLevel3.typography" heading="Level 3" />
+
+					<pre>
+						<code>{JSON.stringify(state.values, null, 2)}</code>
+					</pre>
+				</s-stack>
+
+				<button type="submit">Submit</button>
+			</form.AppForm>
+		</form>
+	);
 }

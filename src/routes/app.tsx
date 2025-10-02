@@ -17,9 +17,7 @@ import { getShopifyApiKey, setAppInfo } from "~/integrations/shopify/functions";
   ),
   component: App,
   beforeLoad: async () => await handleShopifyAuth(),
-  loader: async ({ route }) => {
-    console.log("/app", { route });
-
+  loader: async () => {
     await setAppInfo()
 
     return {
