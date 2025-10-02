@@ -19,6 +19,7 @@ import { Route as ApiStoresRouteImport } from './routes/api.stores'
 import { Route as AppBrandingIndexRouteImport } from './routes/app.branding.index'
 import { Route as ShopifyAuthSessionTokenBounceRouteImport } from './routes/shopify.auth.session-token-bounce'
 import { Route as AppBrandingTypographyHeadingsRouteImport } from './routes/app.branding.typography.headings'
+import { Route as AppBrandingFormTextFieldsRouteImport } from './routes/app.branding.form.text-fields'
 import { Route as AppBrandingFormDropdownsRouteImport } from './routes/app.branding.form.dropdowns'
 import { Route as AppBrandingFormControlsRouteImport } from './routes/app.branding.form.controls'
 import { Route as AppBrandingFormChoiceListsRouteImport } from './routes/app.branding.form.choice-lists'
@@ -78,6 +79,12 @@ const AppBrandingTypographyHeadingsRoute =
     path: '/typography/headings',
     getParentRoute: () => AppBrandingRoute,
   } as any)
+const AppBrandingFormTextFieldsRoute =
+  AppBrandingFormTextFieldsRouteImport.update({
+    id: '/form/text-fields',
+    path: '/form/text-fields',
+    getParentRoute: () => AppBrandingRoute,
+  } as any)
 const AppBrandingFormDropdownsRoute =
   AppBrandingFormDropdownsRouteImport.update({
     id: '/form/dropdowns',
@@ -130,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/app/branding/form/choice-lists': typeof AppBrandingFormChoiceListsRoute
   '/app/branding/form/controls': typeof AppBrandingFormControlsRoute
   '/app/branding/form/dropdowns': typeof AppBrandingFormDropdownsRoute
+  '/app/branding/form/text-fields': typeof AppBrandingFormTextFieldsRoute
   '/app/branding/typography/headings': typeof AppBrandingTypographyHeadingsRoute
 }
 export interface FileRoutesByTo {
@@ -147,6 +155,7 @@ export interface FileRoutesByTo {
   '/app/branding/form/choice-lists': typeof AppBrandingFormChoiceListsRoute
   '/app/branding/form/controls': typeof AppBrandingFormControlsRoute
   '/app/branding/form/dropdowns': typeof AppBrandingFormDropdownsRoute
+  '/app/branding/form/text-fields': typeof AppBrandingFormTextFieldsRoute
   '/app/branding/typography/headings': typeof AppBrandingTypographyHeadingsRoute
 }
 export interface FileRoutesById {
@@ -166,6 +175,7 @@ export interface FileRoutesById {
   '/app/branding/form/choice-lists': typeof AppBrandingFormChoiceListsRoute
   '/app/branding/form/controls': typeof AppBrandingFormControlsRoute
   '/app/branding/form/dropdowns': typeof AppBrandingFormDropdownsRoute
+  '/app/branding/form/text-fields': typeof AppBrandingFormTextFieldsRoute
   '/app/branding/typography/headings': typeof AppBrandingTypographyHeadingsRoute
 }
 export interface FileRouteTypes {
@@ -186,6 +196,7 @@ export interface FileRouteTypes {
     | '/app/branding/form/choice-lists'
     | '/app/branding/form/controls'
     | '/app/branding/form/dropdowns'
+    | '/app/branding/form/text-fields'
     | '/app/branding/typography/headings'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -203,6 +214,7 @@ export interface FileRouteTypes {
     | '/app/branding/form/choice-lists'
     | '/app/branding/form/controls'
     | '/app/branding/form/dropdowns'
+    | '/app/branding/form/text-fields'
     | '/app/branding/typography/headings'
   id:
     | '__root__'
@@ -221,6 +233,7 @@ export interface FileRouteTypes {
     | '/app/branding/form/choice-lists'
     | '/app/branding/form/controls'
     | '/app/branding/form/dropdowns'
+    | '/app/branding/form/text-fields'
     | '/app/branding/typography/headings'
   fileRoutesById: FileRoutesById
 }
@@ -303,6 +316,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppBrandingTypographyHeadingsRouteImport
       parentRoute: typeof AppBrandingRoute
     }
+    '/app/branding/form/text-fields': {
+      id: '/app/branding/form/text-fields'
+      path: '/form/text-fields'
+      fullPath: '/app/branding/form/text-fields'
+      preLoaderRoute: typeof AppBrandingFormTextFieldsRouteImport
+      parentRoute: typeof AppBrandingRoute
+    }
     '/app/branding/form/dropdowns': {
       id: '/app/branding/form/dropdowns'
       path: '/form/dropdowns'
@@ -356,6 +376,7 @@ interface AppBrandingRouteChildren {
   AppBrandingFormChoiceListsRoute: typeof AppBrandingFormChoiceListsRoute
   AppBrandingFormControlsRoute: typeof AppBrandingFormControlsRoute
   AppBrandingFormDropdownsRoute: typeof AppBrandingFormDropdownsRoute
+  AppBrandingFormTextFieldsRoute: typeof AppBrandingFormTextFieldsRoute
   AppBrandingTypographyHeadingsRoute: typeof AppBrandingTypographyHeadingsRoute
 }
 
@@ -367,6 +388,7 @@ const AppBrandingRouteChildren: AppBrandingRouteChildren = {
   AppBrandingFormChoiceListsRoute: AppBrandingFormChoiceListsRoute,
   AppBrandingFormControlsRoute: AppBrandingFormControlsRoute,
   AppBrandingFormDropdownsRoute: AppBrandingFormDropdownsRoute,
+  AppBrandingFormTextFieldsRoute: AppBrandingFormTextFieldsRoute,
   AppBrandingTypographyHeadingsRoute: AppBrandingTypographyHeadingsRoute,
 }
 
