@@ -9,7 +9,7 @@
 		"dev": "shopify app dev --use-localhost",
 		"build": "vite build",
 		"gen:graphql": "graphql-codegen --errors-only --watch",
-		"typecheck": "bun run cf-typegen && react-router typegen && tsc -b",
+		"typecheck": "pnpm run cf-typegen && tsc -b",
 		"cf-typegen": "wrangler types",
 		"db:generate": "dotenv -- drizzle-kit generate",
 		"db:migrate": "wrangler d1 migrations apply --local DB",

@@ -3,6 +3,7 @@ import { createFileRoute, Outlet, useNavigate, useRouterState } from "@tanstack/
 import { z } from "zod";
 import { BrandingProfileSelector } from "~/components/branding/profile-selector";
 import { Page } from "~/components/page";
+import { useGetCurrentSelectedProfileId } from "~/hooks/branding/use-get-current-profile-id";
 import { getCheckoutProfiles, getCurrentCheckoutBranding } from "~/resources/checkout-branding/hooks.ts";
 import {
 	CheckoutBrandingQueryOptions,
@@ -50,6 +51,11 @@ export const Route = createFileRoute("/app/branding")({
 });
 
 function RouteComponent() {
+	const currentProfileId = useGetCurrentSelectedProfileId();
+	const { data: currentCheckoutBranding } = getCurrentCheckoutBranding({
+		checkoutProfileId: currentProfileId.toNumber(),
+	});
+
 	return (
 		<Page>
 			<s-button type="button" slot="secondary-actions">
@@ -61,6 +67,10 @@ function RouteComponent() {
 			<s-section slot="aside" heading="">
 				<BrandingProfileSelector />
 			</s-section>
+
+			<pre>
+				<code>{JSON.stringify(currentCheckoutBranding, null, 2)}</code>
+			</pre>
 
 			<s-section slot="aside" heading="More">
 				More

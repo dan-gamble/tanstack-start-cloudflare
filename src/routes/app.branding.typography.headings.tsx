@@ -1,16 +1,8 @@
-import { parseGid } from "@shopify/admin-graphql-api-utilities";
-import { revalidateLogic, useStore } from "@tanstack/react-form";
-import { useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, useLoaderData } from "@tanstack/react-router";
-import { z } from "zod";
-import { HeadingFieldGroup } from "~/components/branding/heading-field-group.tsx";
+import { useStore } from "@tanstack/react-form";
+import { createFileRoute } from "@tanstack/react-router";
+import { TypographyFieldGroup } from "~/components/branding/typography-field-group";
 import { CheckoutBrandingCustomizationsSchema } from "~/components/branding/schema.ts";
-import { useAppForm } from "~/form/form.tsx";
-import { useGetCurrentSelectedProfileId } from "~/hooks/branding/use-get-current-profile-id";
-
-import { updateCheckoutBranding } from "~/resources/checkout-branding/functions.ts";
-import { getCurrentCheckoutBranding } from "~/resources/checkout-branding/hooks.ts";
-import { CheckoutBrandingQueryOptions } from "~/resources/checkout-branding/query-options";
+import { useBrandingForm } from "~/hooks/branding/use-branding-form.tsx";
 
 export const Route = createFileRoute("/app/branding/typography/headings")({
 	component: RouteComponent,
@@ -36,43 +28,7 @@ const Schema = CheckoutBrandingCustomizationsSchema.pick({
 });
 
 function RouteComponent() {
-	const queryClient = useQueryClient();
-	const currentProfileId = useGetCurrentSelectedProfileId();
-
-	const { data: currentCheckoutBranding } = getCurrentCheckoutBranding({
-		checkoutProfileId: currentProfileId.toNumber(),
-	});
-
-	const form = useAppForm({
-		defaultValues: currentCheckoutBranding.customizations as z.infer<typeof Schema>,
-		validators: {
-			onDynamic: Schema,
-		},
-		validationLogic: revalidateLogic({
-			mode: "submit",
-			modeAfterSubmission: "change",
-		}),
-		onSubmit: async ({ value }) => {
-			const something = await updateCheckoutBranding({
-				data: {
-					customizations: value,
-				},
-			});
-
-			queryClient.setQueryData(
-				CheckoutBrandingQueryOptions({
-					checkoutProfileId: currentProfileId.toNumber(),
-				}).queryKey,
-				(old) => ({
-					...old,
-					customizations: something.customizations,
-				}),
-			);
-
-			form.reset(form.state.values);
-		},
-	});
-
+	const { form, FormWrapper } = useBrandingForm(Schema);
 	const state = useStore(form.store, (s) => s);
 
 	return (
@@ -83,21 +39,25 @@ function RouteComponent() {
 				await form.handleSubmit();
 			}}
 		>
-			<form.AppForm>
-				<form.SaveBar />
-
+			<FormWrapper>
 				<s-stack direction="block" gap="base">
-					<HeadingFieldGroup form={form} fields="headingLevel1.typography" heading="Level 1" />
-					<HeadingFieldGroup form={form} fields="headingLevel2.typography" heading="Level 2" />
-					<HeadingFieldGroup form={form} fields="headingLevel3.typography" heading="Level 3" />
+					<s-section heading="">
+						<TypographyFieldGroup form={form} fields="headingLevel1.typography" heading="Level 1" />
+					</s-section>
+
+					<s-section heading="">
+						<TypographyFieldGroup form={form} fields="headingLevel2.typography" heading="Level 2" />
+					</s-section>
+
+					<s-section heading="">
+						<TypographyFieldGroup form={form} fields="headingLevel3.typography" heading="Level 3" />
+					</s-section>
 
 					<pre>
 						<code>{JSON.stringify(state.values, null, 2)}</code>
 					</pre>
 				</s-stack>
-
-				<button type="submit">Submit</button>
-			</form.AppForm>
+			</FormWrapper>
 		</form>
 	);
 }

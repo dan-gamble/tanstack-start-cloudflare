@@ -20,6 +20,7 @@ import { Route as AppBrandingIndexRouteImport } from './routes/app.branding.inde
 import { Route as ShopifyAuthSessionTokenBounceRouteImport } from './routes/shopify.auth.session-token-bounce'
 import { Route as AppBrandingTypographyHeadingsRouteImport } from './routes/app.branding.typography.headings'
 import { Route as AppBrandingColoursGlobalRouteImport } from './routes/app.branding.colours.global'
+import { Route as AppBrandingCallToActionsButtonsRouteImport } from './routes/app.branding.call-to-actions.buttons'
 
 const AppRoute = AppRouteImport.update({
   id: '/app',
@@ -79,6 +80,12 @@ const AppBrandingColoursGlobalRoute =
     path: '/colours/global',
     getParentRoute: () => AppBrandingRoute,
   } as any)
+const AppBrandingCallToActionsButtonsRoute =
+  AppBrandingCallToActionsButtonsRouteImport.update({
+    id: '/call-to-actions/buttons',
+    path: '/call-to-actions/buttons',
+    getParentRoute: () => AppBrandingRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByFullPath {
   '/app/stores': typeof AppStoresRoute
   '/shopify/auth/session-token-bounce': typeof ShopifyAuthSessionTokenBounceRoute
   '/app/branding/': typeof AppBrandingIndexRoute
+  '/app/branding/call-to-actions/buttons': typeof AppBrandingCallToActionsButtonsRoute
   '/app/branding/colours/global': typeof AppBrandingColoursGlobalRoute
   '/app/branding/typography/headings': typeof AppBrandingTypographyHeadingsRoute
 }
@@ -102,6 +110,7 @@ export interface FileRoutesByTo {
   '/app/stores': typeof AppStoresRoute
   '/shopify/auth/session-token-bounce': typeof ShopifyAuthSessionTokenBounceRoute
   '/app/branding': typeof AppBrandingIndexRoute
+  '/app/branding/call-to-actions/buttons': typeof AppBrandingCallToActionsButtonsRoute
   '/app/branding/colours/global': typeof AppBrandingColoursGlobalRoute
   '/app/branding/typography/headings': typeof AppBrandingTypographyHeadingsRoute
 }
@@ -116,6 +125,7 @@ export interface FileRoutesById {
   '/app/stores': typeof AppStoresRoute
   '/shopify/auth/session-token-bounce': typeof ShopifyAuthSessionTokenBounceRoute
   '/app/branding/': typeof AppBrandingIndexRoute
+  '/app/branding/call-to-actions/buttons': typeof AppBrandingCallToActionsButtonsRoute
   '/app/branding/colours/global': typeof AppBrandingColoursGlobalRoute
   '/app/branding/typography/headings': typeof AppBrandingTypographyHeadingsRoute
 }
@@ -131,6 +141,7 @@ export interface FileRouteTypes {
     | '/app/stores'
     | '/shopify/auth/session-token-bounce'
     | '/app/branding/'
+    | '/app/branding/call-to-actions/buttons'
     | '/app/branding/colours/global'
     | '/app/branding/typography/headings'
   fileRoutesByTo: FileRoutesByTo
@@ -143,6 +154,7 @@ export interface FileRouteTypes {
     | '/app/stores'
     | '/shopify/auth/session-token-bounce'
     | '/app/branding'
+    | '/app/branding/call-to-actions/buttons'
     | '/app/branding/colours/global'
     | '/app/branding/typography/headings'
   id:
@@ -156,6 +168,7 @@ export interface FileRouteTypes {
     | '/app/stores'
     | '/shopify/auth/session-token-bounce'
     | '/app/branding/'
+    | '/app/branding/call-to-actions/buttons'
     | '/app/branding/colours/global'
     | '/app/branding/typography/headings'
   fileRoutesById: FileRoutesById
@@ -246,17 +259,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppBrandingColoursGlobalRouteImport
       parentRoute: typeof AppBrandingRoute
     }
+    '/app/branding/call-to-actions/buttons': {
+      id: '/app/branding/call-to-actions/buttons'
+      path: '/call-to-actions/buttons'
+      fullPath: '/app/branding/call-to-actions/buttons'
+      preLoaderRoute: typeof AppBrandingCallToActionsButtonsRouteImport
+      parentRoute: typeof AppBrandingRoute
+    }
   }
 }
 
 interface AppBrandingRouteChildren {
   AppBrandingIndexRoute: typeof AppBrandingIndexRoute
+  AppBrandingCallToActionsButtonsRoute: typeof AppBrandingCallToActionsButtonsRoute
   AppBrandingColoursGlobalRoute: typeof AppBrandingColoursGlobalRoute
   AppBrandingTypographyHeadingsRoute: typeof AppBrandingTypographyHeadingsRoute
 }
 
 const AppBrandingRouteChildren: AppBrandingRouteChildren = {
   AppBrandingIndexRoute: AppBrandingIndexRoute,
+  AppBrandingCallToActionsButtonsRoute: AppBrandingCallToActionsButtonsRoute,
   AppBrandingColoursGlobalRoute: AppBrandingColoursGlobalRoute,
   AppBrandingTypographyHeadingsRoute: AppBrandingTypographyHeadingsRoute,
 }

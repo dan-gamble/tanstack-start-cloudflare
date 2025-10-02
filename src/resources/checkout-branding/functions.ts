@@ -63,6 +63,34 @@ export const fetchCheckoutBranding = createServerFn({ method: "POST" })
                 weight
               }
             }
+            primaryButton {
+            	background
+             	blockPadding
+              border
+              cornerRadius
+              inlinePadding
+              typography {
+	              font
+	              kerning
+	              letterCase
+	              size
+	              weight
+              }
+            }
+            secondaryButton {
+            	background
+             	blockPadding
+              border
+              cornerRadius
+              inlinePadding
+              typography {
+	              font
+	              kerning
+	              letterCase
+	              size
+	              weight
+              }
+            }
           }
         }
       }
@@ -118,6 +146,34 @@ export const updateCheckoutBranding = createServerFn({ method: "POST" })
                 weight
               }
             }
+            primaryButton {
+            	background
+             	blockPadding
+              border
+              cornerRadius
+              inlinePadding
+              typography {
+	              font
+	              kerning
+	              letterCase
+	              size
+	              weight
+              }
+            }
+            secondaryButton {
+            	background
+             	blockPadding
+              border
+              cornerRadius
+              inlinePadding
+              typography {
+	              font
+	              kerning
+	              letterCase
+	              size
+	              weight
+              }
+            }
           }
         }
         userErrors {
@@ -129,6 +185,7 @@ export const updateCheckoutBranding = createServerFn({ method: "POST" })
     `,
 			{
 				variables: {
+					// TODO
 					checkoutProfileId: "gid://shopify/CheckoutProfile/5874942282",
 					input: data,
 				},

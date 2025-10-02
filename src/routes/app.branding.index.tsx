@@ -13,9 +13,9 @@ function RouteComponent() {
 			<BrandingLink label="Global" to="/app/branding/colours/global" />
 			{/*<BrandingLink label="Schemes" />*/}
 
-			{/*<BrandingHeading label="Call to actions" />*/}
+			<BrandingHeading label="Call to actions" />
 
-			{/*<BrandingLink label="Buttons" />*/}
+			<BrandingLink label="Buttons" to="/app/branding/call-to-actions/buttons" />
 
 			{/*<BrandingHeading label="Form controls" />*/}
 

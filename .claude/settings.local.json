@@ -1,11 +1,15 @@
 {
+  "permissions": {
+    "allow": [
+      "Bash(cat:*)",
+      "Bash(npx tsc:*)",
+      "Bash(pnpm typecheck:*)",
+      "Bash(xargs cat:*)",
+      "Bash(git log:*)"
+    ]
+  },
   "enableAllProjectMcpServers": true,
   "enabledMcpjsonServers": [
     "shopify-dev-mcp"
-  ],
-  "permissions": {
-    "allow": [
-      "Bash(cat:*)"
-    ]
-  }
+  ]
 }
