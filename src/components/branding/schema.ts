@@ -15,6 +15,7 @@ import {
 	CheckoutBrandingTypographyWeight,
 } from "~/integrations/shopify/types/admin.types.ts";
 
+export const BrandingBorderSchema = z.enum(CheckoutBrandingBorder);
 export const BrandingColorSelectionSchema = z.enum(CheckoutBrandingColorSelection);
 export const BrandingCornerRadiusSchema = z.enum(CheckoutBrandingCornerRadius);
 export const BrandingLabelPositionSchema = z.enum(CheckoutBrandingLabelPosition);
@@ -79,13 +80,13 @@ export const BrandingCustomizationsSchema = z.object({
 	secondaryButton: BrandingButtonSchema.nullish(),
 	select: z
 		.object({
-			border: z.enum(CheckoutBrandingBorder).nullish(),
+			border: BrandingBorderSchema.nullish(),
 			typography: BrandingTypographySchema.nullish(),
 		})
 		.nullish(),
 	textField: z
 		.object({
-			border: z.enum(CheckoutBrandingBorder).nullish(),
+			border: BrandingBorderSchema.nullish(),
 			typography: BrandingTypographySchema.nullish(),
 		})
 		.nullish(),
