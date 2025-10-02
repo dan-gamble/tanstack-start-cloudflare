@@ -21,7 +21,7 @@ function RouteComponent() {
 
 			<BrandingLink label="Checkboxes" to="/app/branding/form/checkboxes" />
 			<BrandingLink label="Choice lists" to="/app/branding/form/choice-lists" />
-			{/*<BrandingLink label="Controls" />*/}
+			<BrandingLink label="Controls" to="/app/branding/form/controls" />
 			{/*<BrandingLink label="Dropdowns" />*/}
 			{/*<BrandingLink label="Text fields" />*/}
 

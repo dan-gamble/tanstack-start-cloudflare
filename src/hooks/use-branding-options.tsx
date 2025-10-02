@@ -1,5 +1,7 @@
 import {
+	CheckoutBrandingColorSelection,
 	CheckoutBrandingCornerRadius,
+	CheckoutBrandingLabelPosition,
 	CheckoutBrandingSimpleBorder,
 	CheckoutBrandingSpacing,
 	CheckoutBrandingSpacingKeyword,
@@ -28,6 +30,14 @@ export function useBrandingOptions() {
 		},
 	];
 
+	const colorSelectionOptions: Option[] = [
+		blankLabel,
+		{
+			label: snakeToSentenceCase(CheckoutBrandingColorSelection.Transparent),
+			value: CheckoutBrandingColorSelection.Transparent,
+		},
+	];
+
 	const cornerRadiusOptions: Option[] = [
 		blankLabel,
 		{
@@ -45,6 +55,18 @@ export function useBrandingOptions() {
 		{
 			label: snakeToSentenceCase(CheckoutBrandingCornerRadius.Large),
 			value: CheckoutBrandingCornerRadius.Large,
+		},
+	];
+
+	const labelPositionOptions: Option[] = [
+		blankLabel,
+		{
+			label: snakeToSentenceCase(CheckoutBrandingLabelPosition.Inside),
+			value: CheckoutBrandingLabelPosition.Inside,
+		},
+		{
+			label: snakeToSentenceCase(CheckoutBrandingLabelPosition.Outside),
+			value: CheckoutBrandingLabelPosition.Outside,
 		},
 	];
 
@@ -138,7 +160,9 @@ export function useBrandingOptions() {
 
 	return {
 		borderOptions,
+		colorSelectionOptions,
 		cornerRadiusOptions,
+		labelPositionOptions,
 		spacingOptions,
 		spacingKeywordOptions,
 	};
