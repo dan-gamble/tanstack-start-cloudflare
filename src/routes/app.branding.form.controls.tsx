@@ -26,46 +26,46 @@ const Schema = BrandingCustomizationsSchema.pick({
 });
 
 function RouteComponent() {
-	const { form, FormWrapper } = useBrandingForm(Schema);
-	const state = useStore(form.store, (s) => s);
+	const { customizationsForm, CustomizationsFormWrapper } = useBrandingForm(Schema);
+	const state = useStore(customizationsForm.store, (s) => s);
 
 	const { borderOptions, colorSelectionOptions, cornerRadiusOptions, labelPositionOptions } = useBrandingOptions();
 
 	return (
-		<FormWrapper>
+		<CustomizationsFormWrapper>
 			<s-stack direction="block" gap="base">
 				<s-section heading="">
 					<s-grid gridTemplateColumns="repeat(2, 1fr)" gap="base">
 						<s-grid-item>
-							<form.AppField name="control.border">
+							<customizationsForm.AppField name="control.border">
 								{(field) => {
 									return <field.Select label="Border" nullifyBlankSelection options={borderOptions} />;
 								}}
-							</form.AppField>
+							</customizationsForm.AppField>
 						</s-grid-item>
 
 						<s-grid-item>
-							<form.AppField name="control.color">
+							<customizationsForm.AppField name="control.color">
 								{(field) => {
 									return <field.Select label="Color" nullifyBlankSelection options={colorSelectionOptions} />;
 								}}
-							</form.AppField>
+							</customizationsForm.AppField>
 						</s-grid-item>
 
 						<s-grid-item>
-							<form.AppField name="control.cornerRadius">
+							<customizationsForm.AppField name="control.cornerRadius">
 								{(field) => {
 									return <field.Select label="Corner radius" nullifyBlankSelection options={cornerRadiusOptions} />;
 								}}
-							</form.AppField>
+							</customizationsForm.AppField>
 						</s-grid-item>
 
 						<s-grid-item>
-							<form.AppField name="control.labelPosition">
+							<customizationsForm.AppField name="control.labelPosition">
 								{(field) => {
 									return <field.Select label="Label position" nullifyBlankSelection options={labelPositionOptions} />;
 								}}
-							</form.AppField>
+							</customizationsForm.AppField>
 						</s-grid-item>
 					</s-grid>
 				</s-section>
@@ -74,6 +74,6 @@ function RouteComponent() {
 			<pre>
 				<code>{JSON.stringify(state.values, null, 2)}</code>
 			</pre>
-		</FormWrapper>
+		</CustomizationsFormWrapper>
 	);
 }

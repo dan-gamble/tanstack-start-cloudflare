@@ -92,9 +92,15 @@ export const BrandingCustomizationsSchema = z.object({
 		.nullish(),
 });
 
-export const CheckoutBrandingDesignSystemSchema = z.object({});
+export const BrandingDesignSystemSchema = z.object({
+  cornerRadius: z.object({
+    base: z.coerce.number(),
+    small: z.coerce.number(),
+    large: z.coerce.number(),
+  }).nullish(),
+});
 
 export const CheckoutBrandingSchema = z.object({
 	customizations: BrandingCustomizationsSchema.nullish(),
-	designSystem: CheckoutBrandingDesignSystemSchema.nullish(),
+	designSystem: BrandingDesignSystemSchema.nullish(),
 });

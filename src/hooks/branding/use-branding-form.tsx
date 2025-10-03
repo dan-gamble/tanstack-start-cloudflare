@@ -17,12 +17,15 @@ export function useBrandingForm<TFormData>(schema: z.ZodType<TFormData, TFormDat
 	});
 
 	const keys = (schema as z.ZodObject).keyof().options;
-	const defaultValues = Object.fromEntries(
+	const customizationsDefaultValues = Object.fromEntries(
 		Object.entries(currentCheckoutBranding?.customizations ?? {}).filter(([key]) => keys.includes(key)),
 	);
+	const designSystemDefaultValues = Object.fromEntries(
+		Object.entries(currentCheckoutBranding?.designSystem ?? {}).filter(([key]) => keys.includes(key)),
+	);
 
-	const form = useAppForm({
-		defaultValues: defaultValues as TFormData,
+	const customizationsForm = useAppForm({
+		defaultValues: customizationsDefaultValues as TFormData,
 		validators: {
 			onDynamic: schema,
 		},
@@ -41,34 +44,75 @@ export function useBrandingForm<TFormData>(schema: z.ZodType<TFormData, TFormDat
 				CheckoutBrandingQueryOptions({
 					checkoutProfileId: currentProfileId.toNumber(),
 				}).queryKey,
-				(old) => ({
-					...old,
-					customizations: brandingData.customizations,
-				}),
+        brandingData,
 			);
 
-			form.reset(form.state.values);
+			customizationsForm.reset(customizationsForm.state.values);
+		},
+	});
+	const designSystemForm = useAppForm({
+		defaultValues: designSystemDefaultValues as TFormData,
+		validators: {
+			onDynamic: schema,
+		},
+		validationLogic: revalidateLogic({
+			mode: "submit",
+			modeAfterSubmission: "change",
+		}),
+		onSubmit: async ({ value }) => {
+			const brandingData = await updateCheckoutBranding({
+				data: {
+          designSystem: value,
+				},
+			});
+
+			queryClient.setQueryData(
+				CheckoutBrandingQueryOptions({
+					checkoutProfileId: currentProfileId.toNumber(),
+				}).queryKey,
+        brandingData,
+			);
+
+			designSystemForm.reset(designSystemForm.state.values);
 		},
 	});
 
-	const FormWrapper = ({ children }: PropsWithChildren) => (
+	const CustomizationsFormWrapper = ({ children }: PropsWithChildren) => (
 		<form
 			onSubmit={async (e) => {
 				e.preventDefault();
 
-				await form.handleSubmit();
+				await customizationsForm.handleSubmit();
 			}}
 		>
-			<form.AppForm>
-				<form.SaveBar />
+			<customizationsForm.AppForm>
+				<customizationsForm.SaveBar />
 
 				{children}
-			</form.AppForm>
+			</customizationsForm.AppForm>
+		</form>
+	);
+
+	const DesignSystemFormWrapper = ({ children }: PropsWithChildren) => (
+		<form
+			onSubmit={async (e) => {
+				e.preventDefault();
+
+				await designSystemForm.handleSubmit();
+			}}
+		>
+			<designSystemForm.AppForm>
+				<designSystemForm.SaveBar />
+
+				{children}
+			</designSystemForm.AppForm>
 		</form>
 	);
 
 	return {
-		form,
-		FormWrapper,
+		customizationsForm,
+		CustomizationsFormWrapper,
+		designSystemForm,
+		DesignSystemFormWrapper,
 	};
 }

@@ -26,26 +26,26 @@ const Schema = BrandingCustomizationsSchema.pick({
 });
 
 function RouteComponent() {
-	const { form, FormWrapper } = useBrandingForm(Schema);
-	const state = useStore(form.store, (s) => s);
+	const { customizationsForm, CustomizationsFormWrapper } = useBrandingForm(Schema);
+	const state = useStore(customizationsForm.store, (s) => s);
 
 	const { spacingKeywordOptions } = useBrandingOptions();
 
 	return (
-		<FormWrapper>
+		<CustomizationsFormWrapper>
 			<s-stack direction="block" gap="base">
 				<s-section heading="">
-					<form.AppField name="choiceList.group.spacing">
+					<customizationsForm.AppField name="choiceList.group.spacing">
 						{(field) => {
 							return <field.Select label="Spacing" nullifyBlankSelection options={spacingKeywordOptions} />;
 						}}
-					</form.AppField>
+					</customizationsForm.AppField>
 				</s-section>
 			</s-stack>
 
 			<pre>
 				<code>{JSON.stringify(state.values, null, 2)}</code>
 			</pre>
-		</FormWrapper>
+		</CustomizationsFormWrapper>
 	);
 }

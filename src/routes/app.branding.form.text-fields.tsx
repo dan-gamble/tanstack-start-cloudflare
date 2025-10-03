@@ -27,28 +27,28 @@ const Schema = BrandingCustomizationsSchema.pick({
 });
 
 function RouteComponent() {
-	const { form, FormWrapper } = useBrandingForm(Schema);
-	const state = useStore(form.store, (s) => s);
+	const { customizationsForm, CustomizationsFormWrapper } = useBrandingForm(Schema);
+	const state = useStore(customizationsForm.store, (s) => s);
 
 	const { borderOptions } = useBrandingOptions();
 
 	return (
-		<FormWrapper>
+		<CustomizationsFormWrapper>
 			<s-section heading="">
 				<s-stack gap="base">
-					<form.AppField name="textField.border">
+					<customizationsForm.AppField name="textField.border">
 						{(field) => {
 							return <field.Select label="Border" nullifyBlankSelection options={borderOptions} />;
 						}}
-					</form.AppField>
+					</customizationsForm.AppField>
 
-					<TypographyFieldGroup form={form} fields="textField.typography" heading="Typography" />
+					<TypographyFieldGroup form={customizationsForm} fields="textField.typography" heading="Typography" />
 				</s-stack>
 			</s-section>
 
 			<pre>
 				<code>{JSON.stringify(state.values, null, 2)}</code>
 			</pre>
-		</FormWrapper>
+		</CustomizationsFormWrapper>
 	);
 }

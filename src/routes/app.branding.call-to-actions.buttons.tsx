@@ -28,25 +28,25 @@ const Schema = BrandingCustomizationsSchema.pick({
 });
 
 function RouteComponent() {
-	const { form, FormWrapper } = useBrandingForm(Schema);
-	const state = useStore(form.store, (s) => s);
+	const { customizationsForm, CustomizationsFormWrapper } = useBrandingForm(Schema);
+	const state = useStore(customizationsForm.store, (s) => s);
 
 	return (
-		<FormWrapper>
+		<CustomizationsFormWrapper>
 			<s-stack direction="block" gap="base">
 				<s-section heading="">
 					<s-stack gap="base">
-						<ButtonFieldGroup form={form} fields="primaryButton" heading="Primary button" />
+						<ButtonFieldGroup form={customizationsForm} fields="primaryButton" heading="Primary button" />
 
-						<TypographyFieldGroup form={form} fields="primaryButton.typography" heading="Typography" />
+						<TypographyFieldGroup form={customizationsForm} fields="primaryButton.typography" heading="Typography" />
 					</s-stack>
 				</s-section>
 
 				<s-section heading="">
 					<s-stack gap="base">
-						<ButtonFieldGroup form={form} fields="secondaryButton" heading="Secondary button" />
+						<ButtonFieldGroup form={customizationsForm} fields="secondaryButton" heading="Secondary button" />
 
-						<TypographyFieldGroup form={form} fields="secondaryButton.typography" heading="Typography" />
+						<TypographyFieldGroup form={customizationsForm} fields="secondaryButton.typography" heading="Typography" />
 					</s-stack>
 				</s-section>
 
@@ -54,6 +54,6 @@ function RouteComponent() {
 					<code>{JSON.stringify(state.values, null, 2)}</code>
 				</pre>
 			</s-stack>
-		</FormWrapper>
+		</CustomizationsFormWrapper>
 	);
 }

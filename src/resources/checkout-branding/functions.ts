@@ -105,6 +105,13 @@ export const fetchCheckoutBranding = createServerFn({ method: "POST" })
 							}
 						}
           }
+          designSystem {
+	          cornerRadius {
+		          base
+		          small
+		          large
+	          }
+          }
         }
       }
     `,
@@ -202,6 +209,13 @@ export const updateCheckoutBranding = createServerFn({ method: "POST" })
 									}
 								}
 		          }
+							designSystem {
+			          cornerRadius {
+				          base
+				          small
+				          large
+			          }
+							}
 		        }
 		        userErrors {
 		          field

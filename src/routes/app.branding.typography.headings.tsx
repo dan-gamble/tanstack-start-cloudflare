@@ -28,28 +28,28 @@ const Schema = BrandingCustomizationsSchema.pick({
 });
 
 function RouteComponent() {
-	const { form, FormWrapper } = useBrandingForm(Schema);
-	const state = useStore(form.store, (s) => s);
+	const { customizationsForm, CustomizationsFormWrapper } = useBrandingForm(Schema);
+	const state = useStore(customizationsForm.store, (s) => s);
 
 	return (
-		<FormWrapper>
+		<CustomizationsFormWrapper>
 			<s-stack direction="block" gap="base">
 				<s-section heading="">
-					<TypographyFieldGroup form={form} fields="headingLevel1.typography" heading="Level 1" />
+					<TypographyFieldGroup form={customizationsForm} fields="headingLevel1.typography" heading="Level 1" />
 				</s-section>
 
 				<s-section heading="">
-					<TypographyFieldGroup form={form} fields="headingLevel2.typography" heading="Level 2" />
+					<TypographyFieldGroup form={customizationsForm} fields="headingLevel2.typography" heading="Level 2" />
 				</s-section>
 
 				<s-section heading="">
-					<TypographyFieldGroup form={form} fields="headingLevel3.typography" heading="Level 3" />
+					<TypographyFieldGroup form={customizationsForm} fields="headingLevel3.typography" heading="Level 3" />
 				</s-section>
 
 				<pre>
 					<code>{JSON.stringify(state.values, null, 2)}</code>
 				</pre>
 			</s-stack>
-		</FormWrapper>
+		</CustomizationsFormWrapper>
 	);
 }

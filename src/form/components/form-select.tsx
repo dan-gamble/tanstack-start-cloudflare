@@ -8,7 +8,7 @@ type OptionGroup = JSX.IntrinsicElements["s-option-group"] & {
   options: Option[];
 }
 
-export type TanstackSelectProps = {
+export type FormSelectProps = {
   options: (Option | OptionGroup)[]
   onChange?: (
     event: Parameters<NonNullable<JSX.IntrinsicElements["s-select"]["onChange"]>>[0],
@@ -27,7 +27,7 @@ export default function FormSelect({
   onBlur,
   nullifyBlankSelection = false,
   ...props
-}: TanstackSelectProps) {
+}: FormSelectProps) {
   const field = useFieldContext<string | null>();
   const errors = useStore(field.store, s => s.meta.errors);
 

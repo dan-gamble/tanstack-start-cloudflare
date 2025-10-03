@@ -40,10 +40,11 @@ function RouteComponent() {
 			{/*<BrandingLink label="Global" />*/}
 			<BrandingLink label="Headings" to="/app/branding/typography/headings" />
 
-			{/*<BrandingHeading label="Other" />*/}
+			<BrandingHeading label="Other" />
 
 			{/*<BrandingLink label="Buyer journey" />*/}
 			{/*<BrandingLink label="Cart" />*/}
+			<BrandingLink label="Corner radiuses" to="/app/branding/other/corner-radiuses" />
 			{/*<BrandingLink label="Dividers" />*/}
 			{/*<BrandingLink label="Favicon" />*/}
 			{/*<BrandingLink label="Product thumbnails" />*/}
